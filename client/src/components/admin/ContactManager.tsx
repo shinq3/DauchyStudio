@@ -5,16 +5,17 @@ import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Eye, Mail, Globe, Calendar, User } from "lucide-react";
+import { Eye, Mail, Globe, Calendar, Trash2, User } from "lucide-react";
 import { formatDistanceToNow, format } from "date-fns";
 import type { Contact } from "@shared/schema";
 
 export default function ContactManager() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
+  const [contactToDelete, setContactToDelete] = useState<Contact | null>(null);
 
   // Fetch all contacts
   const { data: contacts = [], isLoading } = useQuery<Contact[]>({
@@ -40,6 +41,22 @@ export default function ContactManager() {
       toast({
         title: "Error",
         description: error.message || "Failed to update status",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteContactMutation = useMutation({
+    mutationFn: (id: string) => apiRequest(`/api/admin/contacts/${id}`, { method: "DELETE" }),
+    onSuccess: () => {
+      setContactToDelete(null);
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/contacts"] });
+      toast({ title: "問い合わせを削除しました", description: "一覧から削除しました。" });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to delete inquiry",
         variant: "destructive",
       });
     },
@@ -152,7 +169,6 @@ export default function ContactManager() {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => setSelectedContact(contact)}
                         data-testid={`button-view-${contact.id}`}
                       >
                         <Eye className="w-4 h-4" />
@@ -165,6 +181,16 @@ export default function ContactManager() {
                       <ContactDetails contact={contact} />
                     </DialogContent>
                   </Dialog>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    onClick={() => setContactToDelete(contact)}
+                    data-testid={`button-delete-${contact.id}`}
+                    aria-label={`Delete inquiry from ${contact.name}`}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
                 </div>
               </div>
             </CardHeader>
@@ -188,6 +214,29 @@ export default function ContactManager() {
           </Card>
         )}
       </div>
+
+      <AlertDialog open={Boolean(contactToDelete)} onOpenChange={(open) => !open && setContactToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>この問い合わせを削除しますか？</AlertDialogTitle>
+            <AlertDialogDescription>
+              {contactToDelete
+                ? `${contactToDelete.name}さんからの問い合わせを完全に削除します。この操作は取り消せません。`
+                : ""}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteContactMutation.isPending}>キャンセル</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              disabled={deleteContactMutation.isPending}
+              onClick={() => contactToDelete && deleteContactMutation.mutate(contactToDelete.id)}
+            >
+              {deleteContactMutation.isPending ? "削除中..." : "削除する"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

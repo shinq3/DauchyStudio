@@ -10,6 +10,7 @@ import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
 import customerServiceImage from "@assets/stock_images/team_collaboration_o_e582d717.jpg";
+import { isMeaningfulContactMessage } from "@shared/contactValidation";
 
 export default function Contact() {
   const { t } = useTranslation('contact');
@@ -18,7 +19,8 @@ export default function Contact() {
     email: "",
     company: "",
     inquiryType: "",
-    message: ""
+    message: "",
+    website: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
@@ -40,6 +42,16 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!isMeaningfulContactMessage(formData.message)) {
+      toast({
+        title: t('validation.title'),
+        description: t('validation.message'),
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
     
     try {
@@ -70,7 +82,8 @@ export default function Contact() {
         email: "",
         company: "",
         inquiryType: "",
-        message: ""
+        message: "",
+        website: ""
       });
       
     } catch (error) {
@@ -154,6 +167,17 @@ export default function Contact() {
                 </CardHeader>
                 <CardContent>
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="hidden" aria-hidden="true">
+                      <Label htmlFor="website">Website</Label>
+                      <Input
+                        id="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.website}
+                        onChange={(e) => handleInputChange("website", e.target.value)}
+                      />
+                    </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="name">{t('form.name.label') || "お名前"} *</Label>
@@ -217,6 +241,8 @@ export default function Contact() {
                         id="message"
                         required
                         rows={6}
+                        minLength={10}
+                        maxLength={4000}
                         placeholder={t('form.message.placeholder') || "詳細なご質問やご要望をお書きください"}
                         value={formData.message}
                         onChange={(e) => handleInputChange("message", e.target.value)}

@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import { pgTable, text, varchar, timestamp, boolean, json, index } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+import { isMeaningfulContactMessage } from "./contactValidation";
 
 // Session storage table - required for Replit Auth
 export const sessions = pgTable(
@@ -352,6 +353,14 @@ export const insertContactSchema = createInsertSchema(contacts).pick({
   company: true,
   inquiryType: true,
   message: true,
+}).extend({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(254),
+  company: z.string().trim().max(200).optional().nullable(),
+  inquiryType: z.enum(['product-inquiry', 'pricing', 'partnership', 'support', 'other']),
+  message: z.string().trim().max(4000).refine(isMeaningfulContactMessage, {
+    message: 'お問い合わせ内容を、具体的に10文字以上で入力してください。',
+  }),
 });
 
 export const insertUploadSchema = createInsertSchema(uploads).pick({

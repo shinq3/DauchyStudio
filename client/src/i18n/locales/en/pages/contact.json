@@ -43,6 +43,10 @@
   "submitting": "Sending...",
   "success": "Message sent successfully. Thank you for contacting us.",
   "error": "Failed to send message. Please try again in a few moments.",
+  "validation": {
+    "title": "Please check your message",
+    "message": "Please enter a meaningful, specific message with at least 10 characters."
+  },
   "response": {
     "title": "Response Time",
     "description": "We typically respond within 24 hours. For urgent inquiries, please contact us by phone."

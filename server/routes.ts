@@ -392,6 +392,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Submit contact form
   app.post('/api/contact', async (req, res) => {
     try {
+      if (typeof req.body?.website === 'string' && req.body.website.trim()) {
+        return res.status(400).json({ message: 'お問い合わせの送信に失敗しました。' });
+      }
+
       const contactData = insertContactSchema.parse(req.body);
       const contact = await storage.createContact(contactData);
       res.json(contact);
@@ -1168,6 +1172,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating contact status:", error);
       res.status(500).json({ message: "Failed to update contact status" });
+    }
+  });
+
+  app.delete('/api/admin/contacts/:id', isAdminAuth, async (req, res) => {
+    try {
+      await storage.deleteContact(req.params.id);
+      res.sendStatus(204);
+    } catch (error) {
+      console.error("Error deleting contact:", error);
+      res.status(500).json({ message: "Failed to delete contact" });
     }
   });
 

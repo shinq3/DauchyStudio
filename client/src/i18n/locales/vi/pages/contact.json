@@ -43,6 +43,10 @@
   "submitting": "Đang gửi...",
   "success": "Tin nhắn đã được gửi thành công. Cảm ơn bạn đã liên hệ với chúng tôi.",
   "error": "Gửi tin nhắn thất bại. Vui lòng thử lại sau ít phút.",
+  "validation": {
+    "title": "Vui lòng kiểm tra nội dung",
+    "message": "Vui lòng nhập nội dung cụ thể, có ý nghĩa với ít nhất 10 ký tự."
+  },
   "response": {
     "title": "Thời Gian Phản Hồi",
     "description": "Chúng tôi thường phản hồi trong vòng 24 giờ. Đối với các yêu cầu khẩn cấp, vui lòng liên hệ với chúng tôi qua điện thoại."

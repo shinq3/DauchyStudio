@@ -111,6 +111,7 @@ export interface IStorage {
   getAllContacts(): Promise<Contact[]>;
   createContact(contact: InsertContact): Promise<Contact>;
   updateContactStatus(id: string, status: string): Promise<Contact | undefined>;
+  deleteContact(id: string): Promise<void>;
   
   // Upload operations
   getUpload(id: string): Promise<Upload | undefined>;
@@ -494,6 +495,10 @@ export class DatabaseStorage implements IStorage {
       .where(eq(contacts.id, id))
       .returning();
     return contact;
+  }
+
+  async deleteContact(id: string): Promise<void> {
+    await db.delete(contacts).where(eq(contacts.id, id));
   }
 
   // Upload operations
