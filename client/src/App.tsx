@@ -19,7 +19,7 @@ import LingaLink from "@/pages/LingaLink";
 import Edumate from "@/pages/Edumate";
 import OfficeBrain from "@/pages/OfficeBrain";
 import EnterpriseLLM from "@/pages/EnterpriseLLM";
-import AIGenOne from "@/pages/AIGenOne";
+import { aigenOneUrl, useProducts } from "@/lib/products";
 import AIProposal from "@/pages/AIProposal";
 import AIPairCoding from "@/pages/AIPairCoding";
 import Admin from "@/pages/Admin";
@@ -28,6 +28,13 @@ import ChatPage from "@/pages/ChatPage";
 import { Github, Twitter, Linkedin, Mail } from "lucide-react";
 import { extractLocaleFromPath, linkTo, useLocale } from "@/lib/i18n-utils";
 import { defaultLocale, isValidLocale, type Locale } from "@shared/i18n";
+
+function AigenRedirect() {
+  useEffect(() => {
+    window.location.replace(aigenOneUrl);
+  }, []);
+  return <a href={aigenOneUrl}>AiGen-One</a>;
+}
 
 function Router() {
   const [location] = useLocation();
@@ -76,7 +83,7 @@ function Router() {
       </Route>
       
       <Route path="/products/aigen-one">
-        <Redirect to={linkTo('/products/aigen-one', defaultLocale)} />
+        <AigenRedirect />
       </Route>
       
       <Route path="/products/bayd-system">
@@ -167,7 +174,7 @@ function Router() {
       <Route path="/:locale/products/aigen-one">
         {(params) => {
           if (!isValidLocale(params.locale)) return <NotFound />;
-          return <AIGenOne />;
+          return <AigenRedirect />;
         }}
       </Route>
       
@@ -248,18 +255,14 @@ function App() {
   
   const isChatPage = location.includes('/chat');
   
-  // TODO: remove mock functionality - replace with real data from CMS
+  const products = useProducts();
   const footerLinks = [
     {
       title: t('sections.products'),
-      items: [
-        { name: "LingaLink", href: linkTo("/products/lingalink", locale) },
-        { name: "EduMate", href: linkTo("/products/edumate", locale) },
-        { name: "OfficeBrain", href: linkTo("/products/officebrain", locale) },
-        { name: "Enterprise LLM", href: linkTo("/products/enterprise-llm", locale) },
-        { name: "AiGen-One", href: linkTo("/products/aigen-one", locale) },
-        { name: "Bayd-System", href: linkTo("/products/bayd-system", locale) }
-      ]
+      items: products.map(({ name, href, status }) => ({
+        name,
+        href: status === "coming_soon" ? undefined : href,
+      }))
     },
     {
       title: t('sections.company'),

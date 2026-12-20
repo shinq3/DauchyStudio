@@ -52,6 +52,8 @@
     "externalLink": "Liên Kết Ngoài"
   },
   "productStatus": {
+    "apple_review": "Đã gửi Apple xét duyệt",
+    "in_development": "Đang phát triển",
     "released": "Đã Phát Hành",
     "beta": "Phiên Bản Beta",
     "coming_soon": "Sắp Ra Mắt"

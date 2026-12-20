@@ -1,6 +1,6 @@
 {
   "title": "Products",
-  "subtitle": "Explore D'auchy.Studio's AI solutions that support people from daily life to business",
+  "subtitle": "Explore D'auchy.Studio apps and services for everyday life and work.",
   "status": {
     "released": "Released",
     "beta": "Beta",
@@ -33,7 +33,31 @@
   },
   "aigenone": {
     "name": "AiGen-One",
-    "description": "An AI operations platform that turns frontline language into business systems and distributes managed AI features through an internal portal.",
+    "description": "An AI platform for searching internal documents, building business apps and sharing them with your team.",
     "tags": ["Enterprise", "AI Portal", "Plugins", "Business Systems"]
+  },
+  "shippo": {
+    "name": "Shippo",
+    "description": "Share pet photos, milestones and plans for family outings in one place."
+  },
+  "tabeta": {
+    "name": "Ta-Be-Ta",
+    "description": "Describe your meal out loud to get an estimate of calories and nutrients."
+  },
+  "tomoling": {
+    "name": "TomoLing",
+    "description": "Practice everyday English with an AI tutor, then review your pronunciation and phrasing."
+  },
+  "koebiyori": {
+    "name": "Koebiyori",
+    "description": "Parents and children who live apart can check in with each other every day with a quick “I’m doing well.”"
+  },
+  "genbacrew": {
+    "name": "GENBA-CREW",
+    "description": "Organize and share schedules, checklists and progress photos for each construction site."
+  },
+  "asoviva": {
+    "name": "Aso-Viva",
+    "description": "After-school programs can share photos and daily notes with families so they can follow how their children play and grow."
   }
 }

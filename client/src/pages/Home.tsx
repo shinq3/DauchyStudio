@@ -13,20 +13,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 
-// TODO: remove mock functionality - replace with real data from API
-import lingaLinkImage from "@assets/generated_images/LingaLink_learning_dashboard_mockup_3e4a3eec.png";
-import eduMateImage from "@assets/generated_images/EduMate_collaboration_interface_5d5ed6fd.png";
-import officeBrainImage from "@assets/generated_images/OfficeBrain_file_system_interface_be3ae664.png";
-import enterpriseLLMImage from "@assets/stock_images/enterprise_ai_dashbo_34de58a9.jpg";
-import baydSystemImage from "@assets/generated_images/Bayd-System_studio_dashboard_36de2e47.png";
-import aigenOneImage from "@assets/stock_images/enterprise_ai_dashbo_34de58a9.jpg";
+import { useProducts } from "@/lib/products";
 import manifestoAiCoding from "@assets/stock_images/manifesto_ai_coding.jpg";
 import manifestoBusinessAnalysis from "@assets/stock_images/manifesto_business_analysis.jpg";
 import manifestoPairProgramming from "@assets/stock_images/manifesto_pair_programming.jpg";
 import manifestoDecision from "@assets/stock_images/manifesto_decision.jpg";
 
 export default function Home() {
-  const { t } = useTranslation(['home', 'products', 'common']);
+  const { t } = useTranslation(['home', 'common']);
   const { locale } = useLocale();
   const [, setLocation] = useLocation();
 
@@ -42,63 +36,7 @@ export default function Home() {
     }
   }, [locale, setLocation]);
 
-  // TODO: remove mock functionality - replace with API calls
-  const featuredProducts = [
-    {
-      id: "aigen-one",
-      name: t('products:aigenone.name'),
-      description: t('products:aigenone.description'),
-      image: aigenOneImage,
-      status: "released" as const,
-      tags: t('products:aigenone.tags', { returnObjects: true }) as string[],
-      href: linkTo("/products/aigen-one", locale)
-    },
-    {
-      id: "lingalink",
-      name: t('products:lingalink.name'),
-      description: t('products:lingalink.description'),
-      image: lingaLinkImage,
-      status: "released" as const,
-      tags: t('products:lingalink.tags', { returnObjects: true }) as string[],
-      href: linkTo("/products/lingalink", locale)
-    },
-    {
-      id: "edumate",
-      name: t('products:edumate.name'),
-      description: t('products:edumate.description'),
-      image: eduMateImage,
-      status: "beta" as const,
-      tags: t('products:edumate.tags', { returnObjects: true }) as string[],
-      href: linkTo("/products/edumate", locale)
-    },
-    {
-      id: "officebrain",
-      name: t('products:officebrain.name'),
-      description: t('products:officebrain.description'),
-      image: officeBrainImage,
-      status: "released" as const,
-      tags: t('products:officebrain.tags', { returnObjects: true }) as string[],
-      href: linkTo("/products/officebrain", locale)
-    },
-    {
-      id: "enterprise-llm",
-      name: t('products:enterprisellm.name'),
-      description: t('products:enterprisellm.description'),
-      image: enterpriseLLMImage,
-      status: "released" as const,
-      tags: t('products:enterprisellm.tags', { returnObjects: true }) as string[],
-      href: linkTo("/products/enterprise-llm", locale)
-    },
-    {
-      id: "bayd-system",
-      name: t('products:baydsystem.name'),
-      description: t('products:baydsystem.description'),
-      image: baydSystemImage,
-      status: "coming_soon" as const,
-      tags: t('products:baydsystem.tags', { returnObjects: true }) as string[],
-      href: linkTo("/products/bayd-system", locale)
-    }
-  ];
+  const featuredProducts = useProducts();
 
   const { data: apiNews = [] } = useQuery<any[]>({
     queryKey: ['/api/news', locale],
@@ -327,7 +265,7 @@ export default function Home() {
             className="text-center mt-24"
           >
             <Link href={linkTo("/ai-pair-coding", locale)}>
-              <Button size="lg" className="px-10 py-6 text-lg font-semibold">
+              <Button size="lg" className="max-w-full whitespace-normal px-4 py-4 font-semibold sm:px-10 sm:py-6 sm:text-lg">
                 {t('home:manifesto.ctaButton')}
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>

@@ -38,7 +38,7 @@ export default function Header() {
               <div className="h-8 w-8 rounded-md bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center">
                 <span className="text-sm font-bold text-primary-foreground">D</span>
               </div>
-              <span className="font-bold text-xl text-white">{t('company.name')}</span>
+              <span className="font-bold text-base min-[360px]:text-xl text-white">{t('company.name')}</span>
             </div>
           </Link>
 
@@ -76,7 +76,7 @@ export default function Header() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center space-x-2">
+          <div className="md:hidden flex items-center min-[360px]:space-x-2">
             <LanguageSwitcher />
             <Button
               variant="ghost"

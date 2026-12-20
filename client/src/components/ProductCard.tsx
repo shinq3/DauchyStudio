@@ -1,9 +1,8 @@
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { useLocation } from "wouter";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 
 export interface ProductCardProps {
@@ -11,88 +10,73 @@ export interface ProductCardProps {
   name: string;
   description: string;
   image: string;
-  status: "released" | "beta" | "coming_soon";
+  backdrop?: string;
+  platforms?: string;
+  status: "released" | "apple_review" | "in_development" | "beta" | "coming_soon";
   href: string;
 }
 
-export default function ProductCard({
-  name,
-  description,
-  image,
-  status,
-  href,
-}: ProductCardProps) {
-  const [, setLocation] = useLocation();
-  const { t } = useTranslation('common');
-  
-  const statusColors = {
-    released: "bg-green-500/10 text-green-600 dark:text-green-400",
-    beta: "bg-primary/10 text-primary",
-    coming_soon: "bg-muted text-muted-foreground",
-  };
+const statusColors = {
+  released: "bg-emerald-100 text-emerald-900",
+  apple_review: "bg-blue-100 text-blue-900",
+  in_development: "bg-amber-100 text-amber-900",
+  beta: "bg-violet-100 text-violet-900",
+  coming_soon: "bg-muted text-muted-foreground",
+};
 
-  const handleCardClick = () => {
-    if (status !== 'coming_soon') {
-      setLocation(href);
-    }
-  };
+export default function ProductCard({
+  id, name, description, image, backdrop, platforms, status, href,
+}: ProductCardProps) {
+  const { t } = useTranslation("common");
+  const available = status !== "coming_soon";
+  const external = href.startsWith("https://");
+  const ProductLink = external ? "a" : Link;
+  const Arrow = external ? ArrowUpRight : ArrowRight;
+
+  const card = (
+    <Card className="flex h-full flex-col overflow-hidden border-border bg-background transition-shadow group-hover:shadow-md">
+      <div className={`flex aspect-video items-center justify-center bg-gradient-to-br ${backdrop ?? ""}`}>
+        <img
+          src={image}
+          alt=""
+          className={backdrop
+            ? "aspect-square w-[30%] max-w-28 rounded-[23%] shadow-lg"
+            : "h-full w-full object-cover"}
+        />
+      </div>
+      <CardContent className="flex flex-1 flex-col items-start p-5">
+        <Badge variant="secondary" className={statusColors[status]} data-testid={`badge-status-${status}`}>
+          {t(`productStatus.${status}`)}
+        </Badge>
+        <h3 className="mb-2 mt-3 text-xl font-semibold" data-testid="text-product-name">
+          {name}
+        </h3>
+        <p className="text-sm leading-relaxed text-muted-foreground" data-testid="text-product-description">
+          {description}
+        </p>
+        {platforms && <p className="mt-auto pt-3 text-xs font-medium">{platforms}</p>}
+      </CardContent>
+      {available && (
+        <CardFooter className="mx-5 justify-between border-t p-0 py-4 text-sm font-medium" data-testid="button-view-details">
+          {t("buttons.viewDetails")}
+          <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </CardFooter>
+      )}
+    </Card>
+  );
 
   return (
     <motion.div
-      whileHover={{ scale: 1.02, y: -4 }}
+      whileHover={available ? { y: -4 } : undefined}
       transition={{ duration: 0.2 }}
       className="h-full"
+      data-testid={`product-${id}`}
     >
-      <Card className={`h-full flex flex-col overflow-hidden hover-elevate border-border hover:border-primary/20 transition-colors duration-300 ${
-        status !== 'coming_soon' ? 'cursor-pointer' : 'cursor-default'
-      }`} onClick={handleCardClick}>
-        <CardHeader className="p-0">
-          <div className="relative aspect-video overflow-hidden">
-            <img
-              src={image}
-              alt={name}
-              className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-            />
-            <div className="absolute top-4 right-4">
-              <Badge
-                variant="secondary"
-                className={`${statusColors[status]} font-medium`}
-                data-testid={`badge-status-${status}`}
-              >
-                {t(`productStatus.${status}`)}
-              </Badge>
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
-          </div>
-        </CardHeader>
-
-        <CardContent className="flex-1 p-6">
-          <h3 className="text-xl font-semibold mb-2 text-card-foreground" data-testid={`text-product-name`}>
-            {name}
-          </h3>
-          <p className="text-muted-foreground mb-4 line-clamp-3 leading-relaxed" data-testid={`text-product-description`}>
-            {description}
-          </p>
-        </CardContent>
-
-        <CardFooter className="p-6 pt-0">
-          <Button
-            variant="ghost"
-            className="w-full group justify-between"
-            data-testid={`button-view-details`}
-            disabled={status === 'coming_soon'}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (status !== 'coming_soon') {
-                setLocation(href);
-              }
-            }}
-          >
-            {t('buttons.viewDetails')}
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Button>
-        </CardFooter>
-      </Card>
+      {available ? (
+        <ProductLink href={href} className="group block h-full rounded-xl focus-visible:ring-2 focus-visible:ring-ring">
+          {card}
+        </ProductLink>
+      ) : card}
     </motion.div>
   );
 }

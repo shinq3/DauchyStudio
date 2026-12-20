@@ -1,6 +1,6 @@
 {
   "title": "プロダクト一覧",
-  "subtitle": "D'auchy.Studioが開発する日常からビジネスまで、人に寄り添うAIソリューションをご覧ください",
+  "subtitle": "暮らしや仕事に役立つ、D'auchy.Studioのアプリとサービスをご紹介します。",
   "status": {
     "released": "リリース済み",
     "beta": "ベータ版",
@@ -33,7 +33,31 @@
   },
   "aigenone": {
     "name": "AiGen-One",
-    "description": "現場の言葉から業務システムを作り、AI機能を社内ポータルから配布・管理できるAI業務プラットフォーム。AIツールを増やすのではなく、業務そのものにAIを組み込みます。",
+    "description": "社内の資料を検索し、業務アプリを作成してチームで共有できるAIプラットフォームです。",
     "tags": ["企業", "AI業務ポータル", "プラグイン", "業務システム"]
+  },
+  "shippo": {
+    "name": "Shippo",
+    "description": "ペットの写真や成長の記録、お出かけの予定を家族みんなで共有できます。"
+  },
+  "tabeta": {
+    "name": "Ta-Be-Ta",
+    "description": "食べたものを話すだけで、カロリーや栄養素の摂取量の目安を計算します。"
+  },
+  "tomoling": {
+    "name": "TomoLing",
+    "description": "AIを相手に日常英会話を練習できます。会話の後は、発音や言い回しを復習できます。"
+  },
+  "koebiyori": {
+    "name": "こえびより",
+    "description": "離れて暮らす親子が「元気だよ」のひとことで、毎日の様子を伝え合える見守りアプリです。"
+  },
+  "genbacrew": {
+    "name": "GENBA-CREW",
+    "description": "建設現場ごとに工程表やチェック項目、作業写真をまとめ、スタッフ間で共有できます。"
+  },
+  "asoviva": {
+    "name": "Aso-Viva",
+    "description": "学童施設での遊びや成長の様子を、写真や日々の記録で保護者に伝えられます。"
   }
 }

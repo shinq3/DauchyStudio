@@ -52,6 +52,8 @@
     "externalLink": "外部リンク"
   },
   "productStatus": {
+    "apple_review": "Apple申請中",
+    "in_development": "制作中",
     "released": "リリース済み",
     "beta": "ベータ版",
     "coming_soon": "近日公開"

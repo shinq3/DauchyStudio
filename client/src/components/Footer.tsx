@@ -8,7 +8,7 @@ interface FooterProps {
   address: string;
   links: Array<{
     title: string;
-    items: Array<{ name: string; href: string }>;
+    items: Array<{ name: string; href?: string }>;
   }>;
   social: Array<{
     name: string;
@@ -23,7 +23,7 @@ export default function Footer({ company, address, links, social }: FooterProps)
   return (
     <footer className="bg-gray-800 border-t border-gray-700">
       <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_2fr_1fr_1fr] gap-8">
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
@@ -49,18 +49,25 @@ export default function Footer({ company, address, links, social }: FooterProps)
               <h4 className="font-semibold text-white" data-testid={`text-footer-section-${index}`}>
                 {section.title}
               </h4>
-              <ul className="space-y-2">
-                {section.items.map((item, itemIndex) => (
-                  <li key={itemIndex}>
-                    <Link
-                      href={item.href}
-                      className="text-gray-300 hover:text-primary transition-colors text-sm"
-                      data-testid={`link-footer-${item.name.toLowerCase()}`}
-                    >
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
+              <ul className={section.items.length > 6 ? "grid grid-cols-2 gap-x-3 gap-y-2" : "space-y-2"}>
+                {section.items.map(({ name, href }) => {
+                  const FooterLink = href?.startsWith("https://") ? "a" : Link;
+                  return (
+                    <li key={name}>
+                      {href ? (
+                        <FooterLink
+                          href={href}
+                          className="text-gray-300 hover:text-primary transition-colors text-sm"
+                          data-testid={`link-footer-${name.toLowerCase()}`}
+                        >
+                          {name}
+                        </FooterLink>
+                      ) : (
+                        <span className="text-gray-400 text-sm">{name}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

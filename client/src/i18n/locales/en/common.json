@@ -52,6 +52,8 @@
     "externalLink": "External Link"
   },
   "productStatus": {
+    "apple_review": "Submitted to Apple",
+    "in_development": "In development",
     "released": "Released",
     "beta": "Beta",
     "coming_soon": "Coming Soon"

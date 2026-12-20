@@ -1,6 +1,6 @@
 {
   "title": "Sản Phẩm",
-  "subtitle": "Khám phá các giải pháp AI của D'auchy.Studio đồng hành từ cuộc sống hàng ngày đến kinh doanh",
+  "subtitle": "Khám phá các ứng dụng và dịch vụ của D'auchy.Studio dành cho cuộc sống và công việc.",
   "status": {
     "released": "Đã phát hành",
     "beta": "Phiên bản Beta",
@@ -33,7 +33,31 @@
   },
   "aigenone": {
     "name": "AiGen-One",
-    "description": "Nền tảng vận hành AI biến ngôn ngữ hiện trường thành hệ thống nghiệp vụ và phân phối tính năng AI qua cổng nội bộ.",
+    "description": "Nền tảng AI giúp bạn tìm tài liệu nội bộ, tạo ứng dụng nghiệp vụ và chia sẻ với đồng nghiệp.",
     "tags": ["Doanh nghiệp", "Cổng AI", "Plugin", "Hệ thống nghiệp vụ"]
+  },
+  "shippo": {
+    "name": "Shippo",
+    "description": "Cùng gia đình chia sẻ ảnh, ghi lại quá trình lớn lên của thú cưng và lên kế hoạch đi chơi."
+  },
+  "tabeta": {
+    "name": "Ta-Be-Ta",
+    "description": "Chỉ cần nói tên các món đã ăn để ước tính lượng calo và chất dinh dưỡng trong bữa ăn."
+  },
+  "tomoling": {
+    "name": "TomoLing",
+    "description": "Luyện hội thoại tiếng Anh hằng ngày với gia sư AI, sau đó ôn lại cách phát âm và diễn đạt."
+  },
+  "koebiyori": {
+    "name": "Koebiyori",
+    "description": "Dù sống xa nhau, cha mẹ và con cái vẫn có thể báo tin cho nhau mỗi ngày chỉ bằng một câu “Vẫn khỏe”."
+  },
+  "genbacrew": {
+    "name": "GENBA-CREW",
+    "description": "Quản lý và chia sẻ tiến độ, danh sách việc cần kiểm tra và ảnh thi công theo từng công trường."
+  },
+  "asoviva": {
+    "name": "Aso-Viva",
+    "description": "Các cơ sở chăm sóc trẻ sau giờ học có thể chia sẻ hình ảnh và ghi chép hằng ngày để phụ huynh theo dõi con vui chơi và trưởng thành."
   }
 }
