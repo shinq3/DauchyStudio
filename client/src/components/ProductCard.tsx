@@ -35,13 +35,13 @@ export default function ProductCard({
 
   const card = (
     <Card className="flex h-full flex-col overflow-hidden border-border bg-background transition-shadow group-hover:shadow-md">
-      <div className={`flex aspect-video items-center justify-center bg-gradient-to-br ${backdrop ?? ""}`}>
+      <div className={`relative flex aspect-video shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br ${backdrop ?? ""}`}>
         <img
           src={image}
           alt=""
           className={backdrop
             ? "aspect-square w-[30%] max-w-28 rounded-[23%] shadow-lg"
-            : "h-full w-full object-cover"}
+            : "absolute inset-0 h-full w-full object-cover"}
         />
       </div>
       <CardContent className="flex flex-1 flex-col items-start p-5">
