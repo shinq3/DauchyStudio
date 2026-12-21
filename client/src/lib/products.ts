@@ -43,7 +43,7 @@ const catalog: Omit<ProductCardProps, "name" | "description">[] = [
   },
   {
     id: "aso-viva", image: asoViva, backdrop: "from-emerald-50 to-teal-200",
-    status: "in_development", href: "https://aso-viva.d-auchy.studio/",
+    status: "in_development", href: "https://d-auchy.studio/aso-viva",
   },
   { id: "lingalink", image: lingaLink, status: "released", href: "/products/lingalink" },
   { id: "edumate", image: eduMate, status: "beta", href: "/products/edumate" },
