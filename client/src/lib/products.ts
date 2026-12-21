@@ -37,12 +37,12 @@ const catalog: Omit<ProductCardProps, "name" | "description">[] = [
   { id: "officebrain", image: officeBrain, status: "released", href: "/products/officebrain" },
   { id: "enterprise-llm", image: enterpriseLLM, status: "released", href: "/products/enterprise-llm" },
   {
-    id: "koebiyori", image: koebiyori, backdrop: "from-amber-50 to-orange-200",
-    status: "apple_review", href: "https://koebiyori.d-auchy.studio/",
+    id: "genba-crew", image: genbaCrew, backdrop: "from-slate-100 to-blue-200",
+    status: "released", platforms: "iOS", href: "https://genba-crew.d-auchy.studio/",
   },
   {
-    id: "genba-crew", image: genbaCrew, backdrop: "from-slate-100 to-blue-200",
-    status: "apple_review", href: "https://genba-crew.d-auchy.studio/",
+    id: "koebiyori", image: koebiyori, backdrop: "from-amber-50 to-orange-200",
+    status: "apple_review", href: "https://koebiyori.d-auchy.studio/",
   },
   {
     id: "aso-viva", image: asoViva, backdrop: "from-emerald-50 to-teal-200",
