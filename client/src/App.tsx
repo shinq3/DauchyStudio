@@ -6,9 +6,9 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import "./studio.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ChatButton } from "@/components/ChatButton";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
@@ -19,15 +19,12 @@ import LingaLink from "@/pages/LingaLink";
 import Edumate from "@/pages/Edumate";
 import OfficeBrain from "@/pages/OfficeBrain";
 import EnterpriseLLM from "@/pages/EnterpriseLLM";
-import { aigenOneUrl, useProducts } from "@/lib/products";
-import AIProposal from "@/pages/AIProposal";
-import AIPairCoding from "@/pages/AIPairCoding";
+import { aigenOneUrl } from "@/lib/products";
 import Admin from "@/pages/Admin";
 import NewsDetail from "@/pages/NewsDetail";
 import ChatPage from "@/pages/ChatPage";
-import { Github, Twitter, Linkedin, Mail } from "lucide-react";
-import { extractLocaleFromPath, linkTo, useLocale } from "@/lib/i18n-utils";
-import { defaultLocale, isValidLocale, type Locale } from "@shared/i18n";
+import { extractLocaleFromPath, linkTo } from "@/lib/i18n-utils";
+import { defaultLocale, isValidLocale } from "@shared/i18n";
 
 function AigenRedirect() {
   useEffect(() => {
@@ -38,21 +35,11 @@ function AigenRedirect() {
 
 function Router() {
   const [location] = useLocation();
-  const { i18n } = useTranslation();
-  
-  // Extract locale and clean path from current location
-  const { locale, cleanPath } = extractLocaleFromPath(location);
-  
-  // Update i18n language when locale changes in URL
-  useEffect(() => {
-    if (locale && i18n.language !== locale) {
-      i18n.changeLanguage(locale);
-    }
-  }, [locale, i18n]);
-  
   // Scroll to top on route change
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const anchor = document.getElementById(window.location.hash.slice(1));
+    if (anchor) anchor.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, [location]);
 
   return (
@@ -109,11 +96,11 @@ function Router() {
       </Route>
       
       <Route path="/ai-proposal">
-        <Redirect to={linkTo('/ai-proposal', defaultLocale)} />
+        <Redirect to={linkTo('/', defaultLocale)} />
       </Route>
       
       <Route path="/ai-pair-coding">
-        <Redirect to={linkTo('/ai-pair-coding', defaultLocale)} />
+        <Redirect to={linkTo('/', defaultLocale)} />
       </Route>
       
       <Route path="/chat">
@@ -209,14 +196,14 @@ function Router() {
       <Route path="/:locale/ai-proposal">
         {(params) => {
           if (!isValidLocale(params.locale)) return <NotFound />;
-          return <AIProposal />;
+          return <Redirect to={linkTo("/", params.locale)} />;
         }}
       </Route>
       
       <Route path="/:locale/ai-pair-coding">
         {(params) => {
           if (!isValidLocale(params.locale)) return <NotFound />;
-          return <AIPairCoding />;
+          return <Redirect to={linkTo("/", params.locale)} />;
         }}
       </Route>
       
@@ -241,46 +228,15 @@ function Router() {
 }
 
 function App() {
-  const { t, i18n } = useTranslation('footer');
-  const { locale } = useLocale();
   const [location] = useLocation();
-  
-  const { locale: urlLocale } = extractLocaleFromPath(location);
-  
-  useEffect(() => {
-    if (urlLocale && i18n.language !== urlLocale) {
-      i18n.changeLanguage(urlLocale);
-    }
-  }, [urlLocale, i18n]);
-  
-  const isChatPage = location.includes('/chat');
-  
-  const products = useProducts();
-  const footerLinks = [
-    {
-      title: t('sections.products'),
-      items: products.map(({ name, href, status }) => ({
-        name,
-        href: status === "coming_soon" ? undefined : href,
-      }))
-    },
-    {
-      title: t('sections.company'),
-      items: [
-        { name: t('links.about'), href: linkTo("/about", locale) },
-        { name: t('links.news'), href: linkTo("/news", locale) },
-        { name: t('links.careers'), href: linkTo("/careers", locale) },
-        { name: t('links.contact'), href: linkTo("/contact", locale) }
-      ]
-    }
-  ];
+  const { locale, cleanPath } = extractLocaleFromPath(location);
+  const { i18n } = useTranslation();
+  const isChatPage = cleanPath === "/chat";
 
-  const socialLinks = [
-    { name: "GitHub", href: "https://github.com/dachy-studio", icon: <Github className="w-4 h-4" /> },
-    { name: "Twitter", href: "https://twitter.com/dachy_studio", icon: <Twitter className="w-4 h-4" /> },
-    { name: "LinkedIn", href: "https://linkedin.com/company/dachy-studio", icon: <Linkedin className="w-4 h-4" /> },
-    { name: "Email", href: "mailto:contact@dachy.studio", icon: <Mail className="w-4 h-4" /> }
-  ];
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    if (i18n.language !== locale) i18n.changeLanguage(locale);
+  }, [locale, i18n]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -291,15 +247,10 @@ function App() {
             <main className="flex-1">
               {isChatPage ? <Home /> : <Router />}
             </main>
-            <Footer
-              company={t('company.name')}
-              address={t('company.address')}
-              links={footerLinks}
-              social={socialLinks}
-            />
+            <Footer />
           </div>
           {isChatPage && <ChatPage />}
-          {!isChatPage && <ChatButton />}
+
           <Toaster />
         </ThemeProvider>
       </TooltipProvider>

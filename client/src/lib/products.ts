@@ -22,17 +22,20 @@ const catalog: Omit<ProductCardProps, "name" | "description">[] = [
     status: "released", platforms: "iOS / Android / macOS / Windows", href: aigenOneUrl,
   },
   {
-    id: "shippo", image: shippo, backdrop: "from-orange-50 to-orange-200",
-    status: "released", platforms: "iOS", href: "https://www.shippo-app.link/",
+    id: "tomoling", image: tomoling, backdrop: "from-sky-50 to-cyan-200",
+    status: "released", platforms: "iOS", href: "https://d-auchy.studio/tomoling",
   },
   {
     id: "tabeta", image: tabeta, backdrop: "from-yellow-50 to-amber-200",
     status: "released", platforms: "iOS", href: "https://www.taberu.d-auchy.studio/",
   },
   {
-    id: "tomoling", image: tomoling, backdrop: "from-sky-50 to-cyan-200",
-    status: "released", platforms: "iOS", href: "https://d-auchy.studio/tomoling",
+    id: "shippo", image: shippo, backdrop: "from-orange-50 to-orange-200",
+    status: "released", platforms: "iOS", href: "https://www.shippo-app.link/",
   },
+  { id: "lingalink", image: lingaLink, status: "released", href: "/products/lingalink" },
+  { id: "officebrain", image: officeBrain, status: "released", href: "/products/officebrain" },
+  { id: "enterprise-llm", image: enterpriseLLM, status: "released", href: "/products/enterprise-llm" },
   {
     id: "koebiyori", image: koebiyori, backdrop: "from-amber-50 to-orange-200",
     status: "apple_review", href: "https://koebiyori.d-auchy.studio/",
@@ -45,10 +48,7 @@ const catalog: Omit<ProductCardProps, "name" | "description">[] = [
     id: "aso-viva", image: asoViva, backdrop: "from-emerald-50 to-teal-200",
     status: "in_development", href: "https://d-auchy.studio/aso-viva",
   },
-  { id: "lingalink", image: lingaLink, status: "released", href: "/products/lingalink" },
   { id: "edumate", image: eduMate, status: "beta", href: "/products/edumate" },
-  { id: "officebrain", image: officeBrain, status: "released", href: "/products/officebrain" },
-  { id: "enterprise-llm", image: enterpriseLLM, status: "released", href: "/products/enterprise-llm" },
   { id: "bayd-system", image: baydSystem, status: "coming_soon", href: "/products/bayd-system" },
 ];
 

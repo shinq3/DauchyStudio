@@ -1,6 +1,6 @@
 {
   "title": "Contact Us",
-  "subtitle": "Feel free to reach out to us. Let us know how we can help you.",
+  "subtitle": "Tell us about your work or a project you set aside. You can start without a specification.",
   "form": {
     "name": {
       "label": "Name",
@@ -22,12 +22,13 @@
         "pricing": "Pricing Inquiry",
         "partnership": "Partnership",
         "support": "Support",
-        "other": "Other"
+        "other": "Other",
+        "consult": "Workflow and software development"
       }
     },
     "message": {
       "label": "Message",
-      "placeholder": "Please write your detailed questions or requirements"
+      "placeholder": "For example, our team retypes orders from paper forms every day."
     }
   },
   "contactInfo": {

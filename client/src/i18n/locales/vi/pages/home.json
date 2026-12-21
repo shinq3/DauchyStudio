@@ -1,56 +1,156 @@
 {
-  "hero": {
-    "title": "MVP do AI tạo ra một mình\nkhông có ý nghĩa.",
-    "subtitleLines": [
-      "Trong thời đại xây dựng nhanh với AI, giá trị của hệ thống được quyết định bởi phán đoán của con người.",
-      "AI viết mã.",
-      "Hiểu nghiệp vụ là công việc của con người."
-    ],
-    "features": {
-      "rapid": "Chúng tôi sẽ trình bày mẫu thử hoạt động trong ngày họp và ngay lập tức biến yêu cầu của bạn thành hiện thực",
-      "development": "Chuyển đổi mượt mà với khung phát triển nhất quán từ mẫu thử đến hệ thống hoàn chỉnh",
-      "expertise": "Xây dựng hệ thống thực tế, có tính hữu dụng cao với giải pháp AI được tùy chỉnh cho các thách thức kinh doanh thực tế"
+  "workflowLink": "Ví dụ quy trình",
+  "movieLink": "Video",
+  "movieTitle": "AI trong công việc qua video.",
+  "browseFilms": "Xem tất cả video",
+  "hideFilms": "Đóng danh sách video",
+  "finale": "Bạn từng phải\ngác lại điều gì?",
+  "now": "Hiện nay",
+  "examples": [
+    {
+      "topic": "Bản vẽ",
+      "start": "Bản vẽ thay đổi.",
+      "question": "Đơn hàng nào bị ảnh hưởng?",
+      "proposal": "So sánh hai phiên bản bản vẽ và liên kết danh mục linh kiện với lịch sử đặt hàng để tìm các đơn cần xem xét.",
+      "steps": [
+        [
+          "Thiết kế",
+          "Đăng bản vẽ mới"
+        ],
+        [
+          "AI",
+          "Tìm thay đổi và linh kiện liên quan"
+        ],
+        [
+          "Thu mua",
+          "Kiểm tra số lượng và ngày giao"
+        ],
+        [
+          "Phụ trách",
+          "Xem bản vẽ và quyết định điều chỉnh đơn"
+        ]
+      ]
+    },
+    {
+      "topic": "Kinh nghiệm",
+      "start": "Cùng một tiếng ồn.",
+      "question": "Sao lần này phải dừng máy?",
+      "proposal": "Kết nối ghi âm của chuyên gia với lịch sử thiết bị để người kiểm tra lần sau hiểu được cơ sở của quyết định.",
+      "steps": [
+        [
+          "Vận hành",
+          "Ghi lại âm thanh và nhận xét"
+        ],
+        [
+          "AI",
+          "Tìm lần kiểm tra tương tự"
+        ],
+        [
+          "Chuyên gia",
+          "Giải thích lý do dừng máy"
+        ],
+        [
+          "Đội ngũ",
+          "Tham khảo trong lần kiểm tra tiếp theo"
+        ]
+      ]
+    },
+    {
+      "topic": "Chuyển đổi",
+      "start": "Hệ thống cũ.",
+      "question": "Bắt đầu từ đâu?",
+      "proposal": "Xử lý lại dữ liệu cũ trên cả hai hệ thống để tìm các trường hợp ngoại lệ chưa được ghi trong tài liệu.",
+      "steps": [
+        [
+          "Kỹ sư",
+          "Kiểm tra mã nguồn và nhật ký"
+        ],
+        [
+          "AI",
+          "Tìm ngoại lệ và tạo ca kiểm thử"
+        ],
+        [
+          "Vận hành",
+          "Xác minh lý do có khác biệt"
+        ],
+        [
+          "Kỹ sư",
+          "Chuyển dần các quy trình đã xác minh"
+        ]
+      ]
     }
+  ],
+  "storyLink": "Góc nhìn",
+  "ideaLink": "Chọn công cụ",
+  "chat": "Trò chuyện",
+  "headline": "Dự án từng\ngác lại, nay\ncó thể làm.",
+  "play": "Phát hoạt ảnh thành phố",
+  "pause": "Tạm dừng hoạt ảnh thành phố",
+  "introLead": "Cùng AI tạo nên cách làm việc mới.",
+  "intro": "Chúng tôi tìm hiểu công việc của bạn, kết nối các hệ thống hiện có, đề xuất giải pháp và trực tiếp thiết kế, phát triển phần mềm.",
+  "productsLink": "Xem sản phẩm",
+  "storyTitle": "30 năm trước, chúng tôi\ncũng nghe những lời này.",
+  "past": "“Công việc của chúng tôi quá đặc thù, không thể tin học hóa được.”",
+  "fieldRole": "Giám sát",
+  "proposalRole": "Tư vấn viên",
+  "replayDialogue": "Xem lại cuộc trò chuyện",
+  "present": "“Hiện trường còn chưa số hóa, sao làm được đến thế.”\n“Không dễ như D'auchy nói đâu.”",
+  "memory": "30 năm trước",
+  "memoryPause": "…",
+  "salesman": "Một nhân viên kinh doanh mặc com lê khoanh tay, cười đắc ý trước màn hình máy tính CRT.",
+  "comparison": "Những gì chúng ta nói về việc ứng dụng AI hôm nay giống hệt những gì chúng ta từng nói về tự động hóa văn phòng (OA) cách đây 30 năm.",
+  "reflection": "Kinh nghiệm đôi khi khiến cả người làm việc tại hiện trường lẫn người đề xuất giải pháp tự giới hạn những gì mình có thể làm.",
+  "today": "Nhờ AI, đôi khi chỉ mất vài ngày để tạo bản thử nghiệm cho một ý tưởng từng phải gác lại cách đây ba hay năm năm. Dùng thử còn giúp chúng ta tìm ra những cách cải tiến mới.",
+  "ideasTitle": "Bạn có thực sự cần công cụ đó?",
+  "approach": "Khi bắt đầu một việc mới, bạn có chọn công cụ trước tiên không?",
+  "criteria": "Bạn chọn dựa trên điều gì?\nTính năng? Hiệu năng? Uy tín của nhà cung cấp? Hay thương hiệu?",
+  "playTools": "Tiếp tục xoay các công cụ",
+  "pauseTools": "Tạm dừng xoay các công cụ",
+  "calendar": "Lịch Google",
+  "tasks": [
+    "Quản lý công việc",
+    "Quản lý lịch",
+    "Tạo cổng thông tin nội bộ",
+    "Sử dụng AI"
+  ],
+  "pivot": "Tính năng chỉ công ty bạn cần có thể chính là lợi thế của bạn.",
+  "problem": "Thật khó để yêu cầu một dịch vụ có nhiều khách hàng bổ sung tính năng riêng cho công ty bạn. Liệu bạn có phải thay đổi cách làm việc vì điều đó?",
+  "build": "Với AI, đôi khi chúng tôi chỉ cần vài ngày để xây dựng một công cụ tập trung vào các tính năng bạn cần.",
+  "handoverTitle": "Đổi nhà cung cấp, bạn vẫn có thể tiếp tục phát triển hệ thống.",
+  "handover": "Dù công ty nào đã xây dựng hệ thống hay sản phẩm mang thương hiệu gì, khi nhận bàn giao mã nguồn, công ty khác có thể dùng AI để phân tích cách hệ thống hoạt động, bổ sung tính năng và tiếp tục cải tiến.",
+  "rebuild": "Nếu lưu dữ liệu nghiệp vụ trong cơ sở dữ liệu tiêu chuẩn, tách biệt với ứng dụng, bạn cũng có thể xây dựng lại công cụ từ đầu mà vẫn giữ nguyên dữ liệu.",
+  "design": "Có thể bỏ bước nào? Cần kết nối những hệ thống nào? Khi nào nên dùng AI và khi nào con người cần đưa ra quyết định?",
+  "designQuestion": "Điều quan trọng là ai có thể thiết kế quy trình làm việc và họ có thể làm được đến đâu.",
+  "closing": "Thời phải điều chỉnh công việc theo sản phẩm có sẵn đã qua.",
+  "movies": {
+    "title": "Đưa AI vào công việc.\nNhững câu hỏi cần cân nhắc.",
+    "main": "Giới thiệu AiGen-One",
+    "featured": "Giới thiệu AiGen-One",
+    "play": "Phát video",
+    "stop": "Đóng video",
+    "carousel": "băng chuyền",
+    "previous": "Video trước",
+    "next": "Video tiếp",
+    "youtube": "Xem trên YouTube",
+    "titles": [
+      "Sáng kiến của bạn, công việc của mọi người",
+      "Ứng dụng báo cáo công việc",
+      "Ai cũng cần AI?",
+      "Vì sao công việc vẫn không giảm?",
+      "Có thể giao hết cho AI không?",
+      "Tạo xong AI agent là kết thúc?",
+      "Ai biến khó khăn ở hiện trường thành cải tiến hệ thống?",
+      "Có còn cần công ty phát triển phần mềm không?"
+    ]
   },
-  "manifesto": {
-    "heading": "Với AI,",
-    "headingLine2": "mẫu thử, MVP và mã nguồn có thể được tạo ra trong tích tắc.",
-    "headingSub": "Khả năng \"xây dựng\" bản thân không còn giữ giá trị đặc biệt nữa.",
-    "problem": {
-      "badge": "Vấn đề",
-      "title": "Câu hỏi không phải là xây dựng cái gì, mà là",
-      "titleHighlight": "liệu bạn có thể phán đoán điều gì không nên xây dựng.",
-      "titleSuffix": "",
-      "description": "MVP được xây dựng bởi AI mà không hiểu nghiệp vụ có thể trông hoạt động tốt ở cái nhìn đầu tiên. Nhưng hầu hết chúng trở thành \"hệ thống nghiệp vụ rập khuôn\" được xây dựng trên sự hiểu lầm về quy trình thực tế và cách con người thực sự làm việc."
-    },
-    "approach": {
-      "badge": "Cách tiếp cận",
-      "title": "Chúng tôi không chỉ biến yêu cầu thành tính năng.",
-      "titleHighlight": "Chúng tôi sử dụng AI để tránh hiểu sai nghiệp vụ.",
-      "description": "Chúng tôi không đơn giản chuyển đổi yêu cầu của khách hàng thành tính năng. Chúng tôi nhìn xa hơn lời nói để hiểu luồng công việc, sự khác biệt vai trò, các ràng buộc không được nói ra và những nút thắt tiềm ẩn. Đó là lý do chúng tôi sử dụng AI — không phải để thêm tính năng, mà để tránh hiểu sai nghiệp vụ."
-    },
-    "judgment": {
-      "badge": "Phán đoán con người",
-      "title": "AI đưa ra vô số lựa chọn.",
-      "titleHighlight": "Chính vì vậy, kinh nghiệm con người rất quan trọng.",
-      "description": "Ý tưởng nào nên loại bỏ, phần nào nên để vận hành thủ công thay vì hệ thống hóa — những phán đoán này chỉ có thể được đưa ra bởi những người đã thực sự làm việc tại hiện trường và xây dựng hệ thống nghiệp vụ."
-    },
-    "pairCoding": {
-      "badge": "AI Pair Coding",
-      "title": "Không phải phương pháp để xây dựng nhanh hơn.",
-      "titleHighlight": "Quy trình phát triển để sửa đổi đúng hướng nhanh chóng.",
-      "description": "AI pair coding là quy trình phát triển để phát hiện lỗi sớm và sửa đổi hướng đi. Chúng tôi không giao việc cho AI — chúng tôi làm việc cùng AI để hiểu sâu nghiệp vụ và chỉ xây dựng những hệ thống thực sự được sử dụng."
-    },
-    "ctaButton": "Tìm hiểu thêm về AI Pair Coding"
-  },
+  "productsTitle": "Tự xây dựng và kiểm chứng.",
+  "productsIntro": "Chúng tôi lên ý tưởng, phát triển và cung cấp các ứng dụng cho công việc và cuộc sống để liên tục mở rộng những gì có thể đề xuất cho khách hàng.",
+  "contactTitle": "Công việc hằng ngày\ncủa bạn diễn ra thế nào?",
+  "contactIntro": "Bạn chưa cần biết phải xây dựng gì. Hãy kể cho chúng tôi về một ngày làm việc bình thường.",
+  "contactLink": "Trao đổi với chúng tôi",
   "sections": {
-    "products": {
-      "title": "Sản Phẩm Của Chúng Tôi",
-      "subtitle": "Giải pháp AI đồng hành từ cuộc sống hàng ngày đến kinh doanh"
-    },
-    "vision": {
-      "title": "Từ Tạo Mẫu đến Phát Triển Hệ Thống",
-      "description": "Chúng tôi cung cấp các giải pháp toàn diện trên nhiều ngành công nghiệp, từ tạo mẫu thử đến phát triển hệ thống quy mô lớn."
+    "news": {
+      "subtitle": "Tin tức về AI và công nghệ"
     },
     "achievements": {
       "categories": {
@@ -80,53 +180,8 @@
           ]
         }
       }
-    },
-    "news": {
-      "title": "Tin Tức Mới Nhất",
-      "subtitle": "Chúng tôi mang đến các xu hướng mới nhất về AI và công nghệ"
-    },
-    "aiPairCoding": {
-      "badge": "MỚI",
-      "title": "Phát Triển AI Pair Coding",
-      "description": "Mô hình phát triển mới nơi ứng dụng ra đời từ cuộc trò chuyện",
-      "button": "Tìm hiểu thêm"
     }
   },
-  "cta": {
-    "title": "Sẵn sàng khám phá tiềm năng của AI cùng chúng tôi?"
-  },
-  "news": {
-    "items": [
-      {
-        "id": "ai-news-1",
-        "title": "Mở rộng nhanh chóng các ứng dụng AI tạo sinh trong giáo dục",
-        "summary": "Các mô hình ngôn ngữ lớn như GPT-4 của OpenAI và Google Bard đang được sử dụng trong các môi trường giáo dục, cải thiện hiệu quả trong việc hướng dẫn cá nhân hóa và phát triển chương trình giảng dạy.",
-        "source": "AI News Japan",
-        "publishedAt": "2024-12-27",
-        "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=300&fit=crop",
-        "isExternal": true,
-        "href": "https://example.com/ai-education-news"
-      },
-      {
-        "id": "ai-news-2",
-        "title": "Tăng tốc việc áp dụng các hệ thống RAG doanh nghiệp",
-        "summary": "Các hệ thống tìm kiếm doanh nghiệp sử dụng công nghệ Retrieval-Augmented Generation đang nhận được sự chú ý, với kỳ vọng cải thiện hiệu quả quản lý thông tin.",
-        "source": "Tech Review",
-        "publishedAt": "2024-12-26",
-        "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=300&fit=crop",
-        "isExternal": false,
-        "href": "/news/rag-systems-enterprise"
-      },
-      {
-        "id": "ai-news-3",
-        "title": "Khả năng mới của các công cụ sản xuất nhạc AI",
-        "summary": "Các công cụ sản xuất nhạc được hỗ trợ bởi AI đang phát triển, tạo ra các hình thức biểu hiện nghệ thuật mới thông qua sự hợp tác giữa các nghệ sỹ và AI.",
-        "source": "Music Tech Today",
-        "publishedAt": "2024-12-25",
-        "thumbnail": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop",
-        "isExternal": true,
-        "href": "https://example.com/ai-music-tools"
-      }
-    ]
-  }
+  "about": "Chúng tôi bắt đầu bằng việc tìm hiểu công việc thực tế. Từ hồ sơ y tế đến quản lý kho bảo tàng, chúng tôi kết hợp kinh nghiệm trong nhiều lĩnh vực với công nghệ đã thử nghiệm trên sản phẩm của mình.",
+  "work": "Các hệ thống đã phát triển"
 }

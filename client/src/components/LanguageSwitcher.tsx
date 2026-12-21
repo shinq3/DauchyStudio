@@ -7,7 +7,7 @@ import {
   DropdownMenuItem, 
   DropdownMenuTrigger 
 } from '@/components/ui/dropdown-menu';
-import { Globe } from 'lucide-react';
+import { Globe, ChevronDown } from 'lucide-react';
 import { locales, localeNames, type Locale, isValidLocale } from '@shared/i18n';
 
 export function LanguageSwitcher() {
@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
     }
     
     // Navigate to new locale path
-    const newPath = `/${newLocale}${currentPath}`;
+    const newPath = `/${newLocale}${currentPath === "/" ? "" : currentPath}`;
     setLocation(newPath);
   };
 
@@ -44,12 +44,12 @@ export function LanguageSwitcher() {
       <DropdownMenuTrigger asChild>
         <Button 
           variant="ghost" 
-          size="icon" 
-          className="text-white hover:text-white hover:bg-gray-700"
+          size="sm"
+          className="gap-1 px-1 font-semibold hover:bg-transparent"
           data-testid="button-language-switcher"
         >
           <Globe className="h-4 w-4" />
-          <span className="sr-only">Change language</span>
+          {currentLocale.toUpperCase()}<ChevronDown size={13} /><span className="sr-only">Change language</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

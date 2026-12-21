@@ -1,0 +1,83 @@
+.tool-orbit {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 550px);
+  aspect-ratio: 1;
+  place-self: center;
+}
+.tool-thinker {
+  position: absolute;
+  width: 31%;
+  inset: 34.5%;
+  mix-blend-mode: multiply;
+}
+.dark .tool-thinker {mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg)}
+.tool-wheel, .tool-wheel svg {position:absolute; inset:0; width:100%; height:100%}
+.tool-wheel svg {color:var(--muted-ink)}
+.tool-choice {
+  position: absolute;
+  translate: -50% -50%;
+  width: 31%;
+  padding: 1.5% .5%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.6cqw;
+  text-align: center;
+  color: #20211e;
+  background: #fffefa;
+  border-radius: 2cqw;
+}
+.tool-choice:nth-child(1) {left:50%; top:16%}
+.tool-choice:nth-child(2) {left:84%; top:50%}
+.tool-choice:nth-child(3) {left:50%; top:84%}
+.tool-choice:nth-child(4) {left:16%; top:50%}
+.tool-choice dt {
+  font-size: clamp(10px, 3.1cqw, 15px);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.tool-choice dd {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:1cqw;
+}
+.tool-choice img {width:80%}
+.tool-choice:nth-child(2) img {width:32%}
+.tool-choice:nth-child(2) span {
+  font: 650 3.35cqw/1.16 var(--studio-font);
+  width: 60%;
+  text-align:left;
+  word-break:keep-all;
+}
+.tool-choice:nth-child(3) img {width:74%}
+.tool-choice:nth-child(4) img {width:85%}
+.orbit-toggle {
+  position:absolute;
+  bottom:1%;
+  right:1%;
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  color:var(--muted-ink);
+  border:1px solid var(--stroke);
+  border-radius:50%;
+}
+.orbit-toggle:is(:hover,:focus-visible) {color:var(--studio-orange);border-color:currentColor}
+@media (max-width: 580px) {
+  .tool-orbit {width:calc(100vw - 18px)}
+  .tool-choice dt {font-size:clamp(10px,3.28cqw,15px)}
+  .orbit-toggle {right:4%}
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* Counter-rotate the labels at the same speed so the logos stay upright. */
+  .tool-wheel, .tool-choice {animation:tool-turn 24s linear infinite paused}
+  .tool-choice {animation-direction:reverse}
+  .tool-orbit[data-running="true"] :is(.tool-wheel,.tool-choice) {animation-play-state:running}
+  @keyframes tool-turn {to {transform:rotate(1turn)}}
+}
+@media (prefers-reduced-motion:reduce) {
+  .orbit-toggle {display:none}
+}

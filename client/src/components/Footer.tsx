@@ -1,113 +1,32 @@
 import { Link } from "wouter";
-import { Github, Twitter, Linkedin, MapPin } from "lucide-react";
+import { ArrowUp, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { linkTo, useLocale } from "@/lib/i18n-utils";
+import { useTheme } from "./ThemeProvider";
+import { Brand } from "./Header";
 
-interface FooterProps {
-  company: string;
-  address: string;
-  links: Array<{
-    title: string;
-    items: Array<{ name: string; href?: string }>;
-  }>;
-  social: Array<{
-    name: string;
-    href: string;
-    icon: React.ReactNode;
-  }>;
-}
-
-export default function Footer({ company, address, links, social }: FooterProps) {
-  const { t } = useTranslation('footer');
+export default function Footer() {
+  const { t } = useTranslation("header");
   const { locale } = useLocale();
+  const { theme, setTheme } = useTheme();
   return (
-    <footer className="bg-gray-800 border-t border-gray-700">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_2fr_1fr_1fr] gap-8">
-          {/* Company Info */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="h-8 w-8 rounded-md bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center">
-                <span className="text-sm font-bold text-primary-foreground">D</span>
-              </div>
-              <span className="font-bold text-xl text-white">{company}</span>
-            </div>
-            <p className="text-gray-300 leading-relaxed">
-              {t('company.description')}
-            </p>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm text-gray-300">
-                <MapPin className="w-4 h-4" />
-                <span data-testid="text-address">{address}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Links Sections */}
-          {links.map((section, index) => (
-            <div key={index} className="space-y-4">
-              <h4 className="font-semibold text-white" data-testid={`text-footer-section-${index}`}>
-                {section.title}
-              </h4>
-              <ul className={section.items.length > 6 ? "grid grid-cols-2 gap-x-3 gap-y-2" : "space-y-2"}>
-                {section.items.map(({ name, href }) => {
-                  const FooterLink = href?.startsWith("https://") ? "a" : Link;
-                  return (
-                    <li key={name}>
-                      {href ? (
-                        <FooterLink
-                          href={href}
-                          className="text-gray-300 hover:text-primary transition-colors text-sm"
-                          data-testid={`link-footer-${name.toLowerCase()}`}
-                        >
-                          {name}
-                        </FooterLink>
-                      ) : (
-                        <span className="text-gray-400 text-sm">{name}</span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-
-          {/* Social Links */}
-          <div className="space-y-4">
-            <h4 className="font-semibold text-white">{t('sections.follow')}</h4>
-            <div className="flex space-x-4">
-              {social.map((item, index) => (
-                <a
-                  key={index}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors text-gray-300"
-                  data-testid={`link-social-${item.name.toLowerCase()}`}
-                >
-                  {item.icon}
-                </a>
-              ))}
-            </div>
-          </div>
+    <footer className="studio-footer">
+      <div className="studio-wrap">
+        <div className="studio-footrow">
+          <Brand />
+          <nav>
+            {["products", "about", "news", "contact", "chat"].map(path =>
+              <Link key={path} href={linkTo("/" + path, locale)}>{path === "chat" ? t("home:chat") : t("navigation." + path)}</Link>
+            )}
+          </nav>
+          <button aria-label="Back to top" onClick={() => window.scrollTo({top:0})}><ArrowUp size={20}/></button>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-sm text-gray-300" data-testid="text-copyright">
-            {t('company.copyright')}
-          </p>
-          <div className="flex space-x-6 text-sm">
-            <Link href={linkTo("/privacy", locale)} className="text-gray-300 hover:text-primary transition-colors" data-testid="link-privacy">
-              {t('links.privacy')}
-            </Link>
-            <Link href={linkTo("/terms", locale)} className="text-gray-300 hover:text-primary transition-colors" data-testid="link-terms">
-              {t('links.terms')}
-            </Link>
-            <Link href={linkTo("/sitemap", locale)} className="text-gray-300 hover:text-primary transition-colors" data-testid="link-sitemap">
-              {t('links.sitemap')}
-            </Link>
-          </div>
+        <div className="studio-footrow">
+          <small>{t("footer:company.address")}</small>
+          <small>© {new Date().getFullYear()} D'auchy.Studio</small>
+          <button aria-label="Light / Dark" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+            {theme === "light" ? <Moon size={16}/> : <Sun size={16}/>}
+          </button>
         </div>
       </div>
     </footer>

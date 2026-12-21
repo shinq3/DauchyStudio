@@ -1,56 +1,156 @@
 {
-  "hero": {
-    "title": "An MVP built by AI alone\nis meaningless.",
-    "subtitleLines": [
-      "In the age of building fast with AI, the value of a system is determined by human judgment.",
-      "AI writes the code.",
-      "Understanding the business is a human's job."
-    ],
-    "features": {
-      "rapid": "We will show you a working prototype on the day of the meeting and immediately bring your requirements to life",
-      "development": "Seamless transition with consistent development framework from prototype to full system",
-      "expertise": "Build practical, high-utility systems with AI solutions tailored to real business challenges"
+  "workflowLink": "Workflow examples",
+  "movieLink": "Videos",
+  "movieTitle": "AI at work, on film.",
+  "browseFilms": "Browse all videos",
+  "hideFilms": "Close video library",
+  "finale": "What did you put\non hold?",
+  "now": "Today",
+  "examples": [
+    {
+      "topic": "Design changes",
+      "start": "A drawing changed.",
+      "question": "Which orders are affected?",
+      "proposal": "Compare two drawing revisions and link the parts list to purchase records to find orders that may need to change.",
+      "steps": [
+        [
+          "Design",
+          "Upload the revised drawing"
+        ],
+        [
+          "AI",
+          "Flag changes and affected parts"
+        ],
+        [
+          "Purchasing",
+          "Check quantities and delivery dates"
+        ],
+        [
+          "Buyer",
+          "Review the drawing and decide which orders to change"
+        ]
+      ]
+    },
+    {
+      "topic": "Expertise",
+      "start": "Same sound.",
+      "question": "Why stop this time?",
+      "proposal": "Link voice notes to equipment records so the next person can see how a technician made a decision and why.",
+      "steps": [
+        [
+          "Operator",
+          "Record the noise and observations"
+        ],
+        [
+          "AI",
+          "Find similar inspection records"
+        ],
+        [
+          "Expert",
+          "Explain why the machine was stopped"
+        ],
+        [
+          "Team",
+          "Review that reasoning at the next inspection"
+        ]
+      ]
+    },
+    {
+      "topic": "Migration",
+      "start": "Legacy software.",
+      "question": "Where do we start?",
+      "proposal": "Old systems often handle exceptions that the documentation misses. Run past data through both systems and investigate the differences.",
+      "steps": [
+        [
+          "Developer",
+          "Check source code and processing logs"
+        ],
+        [
+          "AI",
+          "Find exceptions and draft tests"
+        ],
+        [
+          "Team",
+          "Explain differences in results"
+        ],
+        [
+          "Developer",
+          "Switch over one verified process at a time"
+        ]
+      ]
     }
+  ],
+  "storyLink": "Our thinking",
+  "ideaLink": "Choosing tools",
+  "chat": "Chat",
+  "headline": "That project\nyou shelved?\nThink again.",
+  "play": "Play town animation",
+  "pause": "Pause town animation",
+  "introLead": "New ways to work with AI.",
+  "intro": "We learn how you work, connect the systems you already use, and take new ideas from the first proposal to working software.",
+  "productsLink": "Our products",
+  "storyTitle": "We heard this\n30 years ago, too.",
+  "past": "“The way we work is too unusual for software.”",
+  "fieldRole": "Site supervisor",
+  "proposalRole": "Consultant",
+  "replayDialogue": "Replay the conversation",
+  "present": "“Our team still works on paper. We can’t do that.”\n“It won’t work as well as you say.”",
+  "memory": "30 years ago",
+  "memoryPause": "…",
+  "salesman": "A salesman in a double-breasted suit folds his arms and smirks in front of a CRT computer.",
+  "comparison": "We’re saying exactly the same things about AI today that we said about office automation (OA) 30 years ago.",
+  "reflection": "Past experience can shape what we think is possible. That goes for the people doing the work and for those of us proposing changes.",
+  "today": "With AI, we can sometimes prototype an idea in days that we set aside three or five years ago. Trying it out can reveal opportunities we never considered.",
+  "ideasTitle": "Do you really need\nthat tool?",
+  "approach": "When you start something new, is picking a tool the first thing you do?",
+  "criteria": "What made you choose it?\nFeatures? Performance? The company’s reputation? Or simply the brand?",
+  "playTools": "Start rotating the tools",
+  "pauseTools": "Pause rotating the tools",
+  "calendar": "Google Calendar",
+  "tasks": [
+    "Manage tasks",
+    "Schedule events",
+    "Build a company portal",
+    "Use AI"
+  ],
+  "pivot": "The feature only your company needs might be what sets it apart.",
+  "problem": "It can be hard to persuade a vendor serving thousands of customers to add a feature just for you. Should that decide how you work?",
+  "build": "With AI, we can sometimes build a tool in days by focusing on the features your team needs.",
+  "handoverTitle": "Development can continue when you change providers.",
+  "handover": "Whatever the original developer or brand, a new team with access to the source code can use AI to understand how the system works, add features and keep improving it.",
+  "rebuild": "If you store your business data in a standard database, separate from the app, you can also rebuild the tool from scratch and keep your existing data.",
+  "design": "Which steps can you eliminate? Which systems should you connect? Where can AI help, and where do people need to make the decisions?",
+  "designQuestion": "Who can design the way your team works, and how far can they take it?",
+  "closing": "The days of fitting your work to a product are over.",
+  "movies": {
+    "title": "Bringing AI into work.\nQuestions to consider.",
+    "main": "Introducing AiGen-One",
+    "featured": "Introducing AiGen-One",
+    "play": "Play film",
+    "stop": "Close video",
+    "carousel": "carousel",
+    "previous": "Previous film",
+    "next": "Next film",
+    "youtube": "Watch on YouTube",
+    "titles": [
+      "Your ideas, everyone’s work",
+      "Work report business app",
+      "Does everyone need AI?",
+      "Why is the workload not shrinking?",
+      "Can we leave everything to AI?",
+      "Is building an AI agent the finish line?",
+      "Who turns problems on the front line into system improvements?",
+      "Do we still need development companies?"
+    ]
   },
-  "manifesto": {
-    "heading": "With AI,",
-    "headingLine2": "prototypes, MVPs, and code can be created in an instant.",
-    "headingSub": "The ability to \"build\" itself no longer holds special value.",
-    "problem": {
-      "badge": "Problem",
-      "title": "The question is not what to build, but",
-      "titleHighlight": "whether you can judge what not to build.",
-      "titleSuffix": "",
-      "description": "MVPs built by AI without understanding the business may look functional at first glance. But most of them end up as \"cookie-cutter business systems\" built on misunderstandings of real workflows and how people actually work."
-    },
-    "approach": {
-      "badge": "Our Approach",
-      "title": "We don't just turn requests into features.",
-      "titleHighlight": "We use AI to avoid misunderstanding the business.",
-      "description": "We don't simply convert client requests into features. We look beyond the words to understand business flows, role differences, unspoken constraints, and potential bottlenecks. That's why we use AI — not to add features, but to avoid misunderstanding the business."
-    },
-    "judgment": {
-      "badge": "Human Judgment",
-      "title": "AI presents countless options.",
-      "titleHighlight": "That's exactly why human experience matters.",
-      "description": "Which ideas to discard, which parts to leave as manual operations instead of systemizing — these judgments can only be made by people who have actually worked on-site and built business systems."
-    },
-    "pairCoding": {
-      "badge": "AI Pair Coding",
-      "title": "Not a method to build faster.",
-      "titleHighlight": "A development process to correct course quickly.",
-      "description": "AI pair coding is a development process for catching mistakes early and correcting direction. We don't delegate work to AI — we work alongside AI to deeply understand the business and build only the systems that will truly be used."
-    },
-    "ctaButton": "Learn more about AI Pair Coding"
-  },
+  "productsTitle": "We build to find out.",
+  "productsIntro": "We design, build and run products for everyday life and work. Each one helps us challenge our assumptions about what we can offer our clients.",
+  "contactTitle": "How does your team\nwork today?",
+  "contactIntro": "You can come to us before you know what to build. Start by telling us about a typical day.",
+  "contactLink": "Talk to us",
   "sections": {
-    "products": {
-      "title": "Our Products",
-      "subtitle": "AI solutions that support people from daily life to business"
-    },
-    "vision": {
-      "title": "From Prototype Creation to System Development",
-      "description": "We provide comprehensive solutions across a wide range of industries, from prototype creation to full-scale system development."
+    "news": {
+      "subtitle": "Technology and AI news"
     },
     "achievements": {
       "categories": {
@@ -80,53 +180,8 @@
           ]
         }
       }
-    },
-    "news": {
-      "title": "Latest News",
-      "subtitle": "We deliver the latest trends in AI and technology"
-    },
-    "aiPairCoding": {
-      "badge": "NEW",
-      "title": "AI Pair Coding Development",
-      "description": "A new development model where apps come to life from conversations",
-      "button": "Learn More"
     }
   },
-  "cta": {
-    "title": "Ready to explore the possibilities of AI together?"
-  },
-  "news": {
-    "items": [
-      {
-        "id": "ai-news-1",
-        "title": "Rapid expansion of generative AI applications in education",
-        "summary": "Large language models like OpenAI's GPT-4 and Google Bard are being utilized in educational settings, improving efficiency in personalized instruction and curriculum development.",
-        "source": "AI News Japan",
-        "publishedAt": "2024-12-27",
-        "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=300&fit=crop",
-        "isExternal": true,
-        "href": "https://example.com/ai-education-news"
-      },
-      {
-        "id": "ai-news-2",
-        "title": "Accelerating adoption of enterprise RAG systems",
-        "summary": "Enterprise search systems utilizing Retrieval-Augmented Generation technology are gaining attention, with expectations for improved information management efficiency.",
-        "source": "Tech Review",
-        "publishedAt": "2024-12-26",
-        "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=300&fit=crop",
-        "isExternal": false,
-        "href": "/news/rag-systems-enterprise"
-      },
-      {
-        "id": "ai-news-3",
-        "title": "New possibilities for AI music production tools",
-        "summary": "AI-powered music production tools are evolving, creating new forms of artistic expression through collaboration between artists and AI.",
-        "source": "Music Tech Today",
-        "publishedAt": "2024-12-25",
-        "thumbnail": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop",
-        "isExternal": true,
-        "href": "https://example.com/ai-music-tools"
-      }
-    ]
-  }
+  "about": "We start by learning how people work. From electronic medical records to museum inventory, we draw on projects across industries and our own products to propose and build software that fits.",
+  "work": "Systems we have built"
 }

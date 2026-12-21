@@ -357,7 +357,7 @@ export const insertContactSchema = createInsertSchema(contacts).pick({
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
   company: z.string().trim().max(200).optional().nullable(),
-  inquiryType: z.enum(['product-inquiry', 'pricing', 'partnership', 'support', 'other']),
+  inquiryType: z.enum(['consult', 'product-inquiry', 'pricing', 'partnership', 'support', 'other']),
   message: z.string().trim().max(4000).refine(isMeaningfulContactMessage, {
     message: 'お問い合わせ内容を、具体的に10文字以上で入力してください。',
   }),

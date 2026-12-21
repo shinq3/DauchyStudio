@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
@@ -12,7 +12,7 @@ import {
   ArrowRight,
   Loader2
 } from "lucide-react";
-import newsroomImage from '@assets/stock_images/business_technology_ac90df27.jpg';
+import StudioTitle from "@/components/StudioTitle";
 
 type NewsArticle = {
   id: string;
@@ -68,20 +68,7 @@ export default function News() {
     }
   });
   
-  useEffect(() => {
-    document.title = t('meta.title') || "AI・テクノロジーニュース | D'auchy.Studio";
-    
-    // Set meta description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', t('meta.description') || 'AI・テクノロジー業界の最新ニュースとトレンドをお届け。生成AI、企業DX、教育技術など幅広い分野の情報を発信しています。');
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = t('meta.description') || 'AI・テクノロジー業界の最新ニュースとトレンドをお届け。生成AI、企業DX、教育技術など幅広い分野の情報を発信しています。';
-      document.head.appendChild(meta);
-    }
-  }, [t]);
+
 
   // Get unique categories from news data
   const uniqueCategories = Array.from(new Set(allNews.map(article => article.category)));
@@ -106,47 +93,8 @@ export default function News() {
   };
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24 relative">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <img
-            src={newsroomImage}
-            alt="Modern newsroom background"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-black/40 to-primary/20"></div>
-        </div>
-        
-        {/* Content */}
-        <div className="relative z-10 container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <Badge className="mb-4 bg-orange-100 text-orange-800 border-orange-200" data-testid="badge-news">
-              {t('hero.badge') || "最新ニュース"}
-            </Badge>
-            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 text-white" data-testid="text-title">
-              {t('hero.title') || "AI・テクノロジーニュース"}
-            </h1>
-            <p className="text-xl lg:text-2xl mb-8 text-white/90 max-w-3xl mx-auto">
-              {(t('hero.subtitle') || "生成AI、企業DX、教育技術など\n最新のテクノロジートレンドをお届け").split('\n').map((line, index) => (
-                <span key={index}>
-                  {line}
-                  {index === 0 && <br />}
-                </span>
-              ))}
-            </p>
-            <p className="text-lg mb-8 text-white/80 max-w-4xl mx-auto">
-              {t('hero.description') || "業界の動向から実践的な活用事例まで、技術革新の最前線をわかりやすく解説します。"}
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
+    <div className="studio" lang={i18n.language}>
+      <StudioTitle label="News" title={t("hero.title")} intro={t("hero.subtitle")} />
       {/* Categories Filter */}
       <section className="py-8 border-b">
         <div className="container mx-auto px-4">
@@ -291,7 +239,7 @@ export default function News() {
                             <ExternalLink className="w-4 h-4" />
                           </a>
                         ) : (
-                          <Link href={`/news/${article.id}`} className="flex items-center gap-2">
+                          <Link href={`/${i18n.language}/news/${article.id}`} className="flex items-center gap-2">
                             {t('article.read_article') || "記事を読む"}
                             <ArrowRight className="w-4 h-4" />
                           </Link>
@@ -306,6 +254,6 @@ export default function News() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

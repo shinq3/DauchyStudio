@@ -1,6 +1,6 @@
 {
   "title": "Liên Hệ",
-  "subtitle": "Hãy thoải mái liên hệ với chúng tôi. Cho chúng tôi biết cách chúng tôi có thể giúp bạn.",
+  "subtitle": "Hãy mô tả công việc hiện tại hoặc dự án từng gác lại, kể cả khi bạn chưa biết cần xây dựng gì.",
   "form": {
     "name": {
       "label": "Tên",
@@ -22,12 +22,13 @@
         "pricing": "Yêu cầu về giá cả",
         "partnership": "Hợp tác",
         "support": "Hỗ trợ",
-        "other": "Khác"
+        "other": "Khác",
+        "consult": "Tư vấn cải tiến và phát triển hệ thống"
       }
     },
     "message": {
       "label": "Tin nhắn",
-      "placeholder": "Vui lòng viết các câu hỏi hoặc yêu cầu chi tiết của bạn"
+      "placeholder": "Ví dụ, mỗi ngày chúng tôi phải nhập lại đơn hàng giấy."
     }
   },
   "contactInfo": {

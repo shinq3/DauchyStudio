@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -6,14 +6,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
+import { MapPin, Clock, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
-import customerServiceImage from "@assets/stock_images/team_collaboration_o_e582d717.jpg";
+import StudioTitle from "@/components/StudioTitle";
 import { isMeaningfulContactMessage } from "@shared/contactValidation";
 
 export default function Contact() {
-  const { t } = useTranslation('contact');
+  const { t, i18n } = useTranslation('contact');
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -24,21 +24,6 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
-
-  useEffect(() => {
-    document.title = `${t('title') || "お問い合わせ"} | D'auchy.Studio`;
-    
-    // Set meta description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', t('subtitle') || 'お気軽にお問い合わせください。私たちがお手伝いできることをお聞かせください。');
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = t('subtitle') || 'お気軽にお問い合わせください。私たちがお手伝いできることをお聞かせください。';
-      document.head.appendChild(meta);
-    }
-  }, [t]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,16 +49,15 @@ export default function Contact() {
       });
       
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'フォームの送信に失敗しました');
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || t("error"));
       }
       
-      const result = await response.json();
-      console.log("Contact submitted successfully:", result);
+      await response.json();
       
       toast({
         title: t('success') || "お問い合わせを受け付けました",
-        description: "24時間以内にご連絡いたします。",
+        description: t("response.description"),
       });
       
       // Reset form
@@ -118,40 +102,9 @@ export default function Contact() {
   ];
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24 relative">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <img
-            src={customerServiceImage}
-            alt="Customer service background"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-black/40 to-primary/20"></div>
-        </div>
-        
-        {/* Content */}
-        <div className="relative z-10 container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6 text-white" data-testid="text-page-title">
-              {t('title') || "お問い合わせ"}
-            </h1>
-            <p className="text-xl text-white/90 max-w-2xl mx-auto">
-              {t('subtitle') || "プロダクトに関するご質問や導入のご相談など、お気軽にお問い合わせください。"}
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section className="py-16 lg:py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <div className="studio" lang={i18n.language}>
+      <StudioTitle label="Contact" title={t("title")} intro={t("subtitle")} />
+      <section className="studio-form studio-wrap">
             {/* Contact Form */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -221,10 +174,11 @@ export default function Contact() {
                         value={formData.inquiryType} 
                         onValueChange={(value) => handleInputChange("inquiryType", value)}
                       >
-                        <SelectTrigger data-testid="select-inquiry-type">
+                        <SelectTrigger id="inquiry-type" data-testid="select-inquiry-type">
                           <SelectValue placeholder={t('form.inquiryType.placeholder') || "お問い合わせの種類を選択してください"} />
                         </SelectTrigger>
                         <SelectContent>
+                          <SelectItem value="consult">{t("form.inquiryType.options.consult")}</SelectItem>
                           <SelectItem value="product-inquiry">{t('form.inquiryType.options.product-inquiry') || "プロダクトに関するお問い合わせ"}</SelectItem>
                           {/* <SelectItem value="demo-request">デモのご依頼</SelectItem> */}
                           <SelectItem value="pricing">{t('form.inquiryType.options.pricing') || "料金に関するお問い合わせ"}</SelectItem>
@@ -322,21 +276,21 @@ export default function Contact() {
                   <h3 className="font-semibold mb-4">{t('quickLinks.title') || "関連リンク"}</h3>
                   <div className="space-y-2">
                     <a
-                      href="/products"
+                      href={`/${i18n.language}/products`}
                       className="block text-sm text-muted-foreground hover:text-primary transition-colors"
                       data-testid="link-products"
                     >
                       → {t('quickLinks.products') || "プロダクト一覧"}
                     </a>
                     <a
-                      href="/about"
+                      href={`/${i18n.language}/about`}
                       className="block text-sm text-muted-foreground hover:text-primary transition-colors"
                       data-testid="link-about"
                     >
                       → {t('quickLinks.about') || "会社概要"}
                     </a>
                     <a
-                      href="/news"
+                      href={`/${i18n.language}/news`}
                       className="block text-sm text-muted-foreground hover:text-primary transition-colors"
                       data-testid="link-news"
                     >
@@ -346,9 +300,7 @@ export default function Contact() {
                 </CardContent>
               </Card>
             </motion.div>
-          </div>
-        </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1461,8 +1461,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         '/about',
         '/contact',
         '/news',
-        '/ai-proposal',
-        '/ai-pair-coding',
         '/chat',
       ];
 

@@ -1,0 +1,147 @@
+.story-memory {position:relative;margin-bottom:clamp(24px,3vw,46px)}
+.studio .story-memory h2 {white-space:normal}
+.story-replay {
+  position:absolute;right:0;bottom:4px;
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border:1px solid var(--stroke);
+  border-radius:50%;
+}
+.story-replay:is(:hover,:focus-visible) {border-color:var(--studio-orange);color:var(--studio-orange)}
+.story-cast {
+  --rewind-start:5.35s;
+  --rewind-duration:.9s;
+  display:grid;
+  grid-template-columns:1fr 1fr clamp(40px,4.4vw,72px) 1.1fr;
+  gap:clamp(10px,1.1vw,18px);
+}
+.story-rewind {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+.story-rewind::before,.story-rewind::after {
+  content:"";
+  width:1px;
+  height:24%;
+  background:var(--stroke);
+}
+.story-rewind svg {width:100%;flex:none}
+.rewind-hands {transform-origin:36px 36px}
+.story-line {
+  --entry:-80%;
+  --arrival:0s;
+  --start:calc(var(--arrival) + .68s);
+  background:#fff;
+  color:#20211e;
+  border:2px solid currentColor;
+  padding:clamp(18px,1.8vw,32px) clamp(16px,1.75vw,32px) 0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  position:relative;
+}
+.story-line:nth-child(2) {--entry:80%;--arrival:2.65s}
+.story-line.story-flashback {
+  --arrival:calc(var(--rewind-start) + var(--rewind-duration) + .15s);
+  background:#ffe6ce;
+  scroll-margin-top:96px;
+}
+.studio .story-line h3 {font-size:clamp(12px,1vw,16px);letter-spacing:.045em;line-height:1.4}
+.studio .story-flashback h3 {font-size:clamp(21px,1.95vw,32px);font-family:"Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif;line-height:1}
+.story-flashback h3 span:lang(ja) {letter-spacing:-.4em}
+.story-bubble {
+  margin:14px 0 12px;
+  font-weight:750;
+  font-size:clamp(15px,1.36vw,22px);
+  line-height:1.58;
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+.story-bubble:lang(ja) {line-break:strict;text-wrap:balance;word-break:auto-phrase}
+.story-word:lang(ja) {white-space:nowrap}
+.story-bubble .story-pause::after {display:block;content:""}
+.story-line figure {width:76%;margin:auto 0 -3% auto;mix-blend-mode:multiply}
+.story-line:nth-child(2) figure {margin-right:auto;margin-left:0}
+.story-flashback figure {width:102%;margin:auto -1% 0}
+.story-speaker {width:100%;display:block}
+.story-lips,.story-emphasis {opacity:0}
+@media (max-width:800px) {
+  .studio .story-memory h2 {white-space:pre-line}
+  .story-replay {width:37px;height:37px;top:-10px}
+  .story-cast {grid-template-columns:1fr;gap:10px}
+  .story-rewind {flex-direction:row;padding:12px 0}
+  .story-rewind::before,.story-rewind::after {width:26%;height:1px}
+  .story-rewind svg {width:clamp(48px,13vw,60px)}
+  .story-line {
+    padding:18px 14px;
+    min-height:clamp(162px,45vw,218px);
+    justify-content:center;
+    padding-left:41%;
+  }
+  .story-line:nth-child(2) {padding-left:16px;padding-right:41%}
+  .story-bubble {margin:8px 0 0;font-size:clamp(14px,3.55vw,20px)}
+  .story-line:first-child .story-bubble:lang(ja) {word-break:normal}
+  .story-line figure,.story-line:nth-child(2) figure {position:absolute;width:39%;max-width:195px;bottom:0;left:0;margin:0}
+  .story-line:nth-child(2) figure {left:auto;right:0}
+  .story-line.story-flashback {padding-left:49%;scroll-margin-top:184px}
+  .story-flashback figure {width:50%;max-width:276px;left:-2%}
+  .studio .story-flashback h3 {font-size:clamp(23px,6vw,36px)}
+}
+.story-intertitle {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  .story-speaking .rewind-hands {
+    animation:rewind-clock var(--rewind-duration) var(--rewind-start) cubic-bezier(.45,0,.25,1);
+  }
+  @keyframes rewind-clock {to {transform:rotate(-2turn)}}
+  .story-speaking .story-intertitle {
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    background-color:inherit;
+    background-image:radial-gradient(#30241124 .85px,transparent 1px);
+    background-size:6px 6px;
+    font-size:clamp(24px,2.4vw,36px);
+    font-weight:800;
+    animation:turn-page .36s calc(var(--arrival) - .25s) ease-in both;
+  }
+  .story-speaking .story-flashback .story-intertitle {
+    font:800 clamp(32px,3.65vw,62px)/1.3 "Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif;
+  }
+  @keyframes turn-page {
+    to {opacity:0;visibility:hidden;transform:scale(1.05)}
+  }
+  .story-dialogue[data-waiting=true] :is(.story-bubble,figure) {opacity:0}
+  .story-speaking figure {animation:speaker-arrive .62s var(--arrival) cubic-bezier(.2,.76,.25,1) backwards}
+  .story-speaking .story-flashback figure {animation-name:salesman-arrive}
+  @keyframes speaker-arrive {
+    from {transform:translateX(var(--entry));opacity:0}
+    60% {opacity:1}
+  }
+  @keyframes salesman-arrive {
+    from {transform:translateY(20%);opacity:0}
+  }
+  .story-speaking .story-word {
+    animation: word-in .15s calc(var(--start) + .16s + var(--at)) ease-out backwards;
+  }
+  .story-speaking .story-lips {
+    animation: articulate 2.1s calc(var(--start) + .1s) linear;
+  }
+  .story-speaking .story-emphasis {
+    animation: speech-mark .8s var(--start) ease-out;
+  }
+  @keyframes word-in { from { opacity:0 } }
+  @keyframes speech-mark {0%,100%{opacity:0} 20%,60%{opacity:1}}
+  @keyframes articulate {
+    0%,14%,25%,32%,45%,59%,70%,83%,100% {opacity:0;transform:scale(1,.05)}
+    7%,38%,65%,90% {opacity:1;transform:scale(.95,1.1)}
+    19%,52%,77%,96% {opacity:1;transform:scale(.78,.64)}
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-replay {display:none}
+}
