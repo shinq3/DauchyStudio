@@ -31,7 +31,7 @@ const catalog: Omit<ProductCardProps, "name" | "description">[] = [
   },
   {
     id: "tomoling", image: tomoling, backdrop: "from-sky-50 to-cyan-200",
-    status: "released", platforms: "iOS", href: "https://tomoling.d-auchy.studio/",
+    status: "released", platforms: "iOS", href: "https://d-auchy.studio/tomoling",
   },
   {
     id: "koebiyori", image: koebiyori, backdrop: "from-amber-50 to-orange-200",
