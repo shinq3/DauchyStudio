@@ -57,7 +57,7 @@ export default function ProductFilms() {
   }
 
   return (
-    <section id="movies" className="studio-tint" aria-labelledby="film-title">
+    <section id="movies" aria-labelledby="film-title">
       <div className="studio-wrap studio-section studio-films">
         <div className="film-intro">
           <div>

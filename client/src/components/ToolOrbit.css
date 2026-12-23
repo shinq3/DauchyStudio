@@ -24,9 +24,10 @@
   gap: 1.6cqw;
   text-align: center;
   color: #20211e;
-  background: #fffefa;
+  background: var(--tools-bg, #fffefa);
   border-radius: 2cqw;
 }
+.dark .tool-choice {background:#fffefa}
 .tool-choice:nth-child(1) {left:50%; top:16%}
 .tool-choice:nth-child(2) {left:84%; top:50%}
 .tool-choice:nth-child(3) {left:50%; top:84%}

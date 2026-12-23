@@ -1,0 +1,60 @@
+.systems-layout {
+  display: grid;
+  grid-template-columns: 46% 48%;
+  align-items: center;
+  justify-content: space-between;
+}
+.systems-layout.migration {grid-template-columns: 43% 52%}
+.legacy-desk {position:relative; grid-area:1 / 1; mix-blend-mode:multiply}
+.legacy-desk svg {position:absolute; inset:0; width:100%; height:100%}
+.dark .legacy-desk {mix-blend-mode:screen; filter:invert(1) hue-rotate(180deg)}
+.systems-copy p + p {margin-top:14px}
+.systems-copy:lang(ja), .app-solution:lang(ja), .app-questions:lang(ja) {word-break:auto-phrase; text-wrap:pretty}
+.studio .systems-copy h2 {font-size:clamp(27px,2.82vw,45px); line-height:1.45}
+.studio .systems-copy h3, .studio .app-solution h3 {
+  font-size:clamp(19px,1.64vw,28px);
+  line-height:1.65;
+  white-space:pre-line;
+}
+.systems-copy h3 {margin-top:22px}
+.app-questions {border-top:1px solid var(--stroke)}
+.app-questions li {
+  display:flex;
+  align-items:center;
+  gap:clamp(16px,1.6vw,26px);
+  border-bottom:1px solid var(--stroke);
+  padding-block:clamp(18px,1.6vw,28px);
+  font-size:clamp(16px,1.27vw,21px);
+  font-weight:650;
+  line-height:1.7;
+}
+.app-questions svg {color:var(--studio-orange);flex:none}
+.app-solution {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:clamp(18px,2vw,34px);
+  margin-top:clamp(36px,4vw,66px);
+  border-top:1px solid var(--stroke);
+  padding-top:clamp(28px,3vw,50px);
+}
+.app-solution img {border-radius:22%}
+.app-solution p {margin-top:6px}
+@media (max-width:1100px) {
+  .app-solution {grid-template-columns:auto 1fr; align-items:start}
+  .app-solution a {grid-column:2}
+  .studio .systems-copy:lang(ja) h2 {font-size:2.95vw}
+}
+@media (max-width:800px) {
+  .systems-layout, .systems-layout.migration {grid-template-columns:100%;gap:28px}
+  .legacy-desk {grid-area:auto; max-width:430px; justify-self:center}
+  .studio .systems-copy h2, .studio .systems-copy:lang(ja) h2 {font-size:clamp(19px,6.05vw,36px)}
+  .studio .systems-copy h3 {white-space:normal}
+  .studio .systems-copy h3, .studio .app-solution h3 {font-size:clamp(17px,4.7vw,24px)}
+  .app-questions li {padding-block:16px; font-size:16px}
+  .app-questions svg {width:22px}
+  .app-solution {margin-top:30px; padding-top:0; border-top:none; gap:12px 16px; align-items:center}
+  .app-solution img {width:48px}
+  .app-solution > div {display:contents}
+  .app-solution :is(p,a) {grid-column:1 / -1}
+}

@@ -62,7 +62,25 @@
 .studio h2,.studio-title h1 {font-size:clamp(34px,3.05vw,54px); white-space:pre-line; line-height:1.48}
 .studio:lang(ja) h2,.studio-title:lang(ja) h1 {letter-spacing:.01em}
 .studio-section p:not(.studio-label), .studio-title p:not(.studio-label) {font-size:clamp(15px,1.13vw,18px); line-height:2; color:var(--muted-ink)}
-.studio .studio-tools {border-top:1px solid var(--stroke);padding-block:clamp(40px,4vw,68px) clamp(56px,5vw,86px)}
+.studio-home {
+  --paper: #fff;
+  --tools-bg: #fff8eb;
+  --migration-bg: #eff5f9;
+  --apps-bg: #edf8f2;
+  --products-bg: #f5f5f4;
+}
+.dark .studio-home {
+  --paper: #191b1b;
+  --tools-bg: #26231e;
+  --migration-bg: #1c252d;
+  --apps-bg: #192923;
+  --products-bg: #222424;
+}
+.studio-tools {background-color:var(--tools-bg)}
+.studio-migration {background-color:var(--migration-bg)}
+.studio-apps {background-color:var(--apps-bg)}
+.studio-products {background-color:var(--products-bg)}
+.studio-tools > .studio-section {padding-block:clamp(40px,4vw,68px) clamp(56px,5vw,86px)}
 .studio-ideas,.studio-viewpoint {display:grid;grid-template-columns:46% 48%;justify-content:space-between}
 .studio-ideas {align-items:center;margin-bottom:clamp(24px,3vw,52px)}
 .studio .studio-ideas h2 {font-size:clamp(32px,3.7vw,60px);line-height:1.32}
@@ -77,6 +95,7 @@
 .studio-viewpoint h3 + p {margin-top:20px}
 .studio-viewpoint:lang(ja) :is(h3,p,strong) {word-break:auto-phrase}
 .studio-viewpoint strong {display:block;margin-top:24px;font-size:clamp(17px,1.28vw,22px);line-height:1.8;text-wrap:balance}
+.studio .studio-story {border-top:1px solid var(--stroke);padding-top:clamp(38px,4vw,68px)}
 .studio-design-question {margin:clamp(34px,3.6vw,62px) auto 0;text-align:center;text-wrap:balance}
 .studio-design-question p {max-width:48em;margin-inline:auto}
 .studio-design-question p + p {margin-top:10px}
@@ -91,6 +110,7 @@
 .studio-featured h3 {display:flex;justify-content:space-between;align-items:center;font-size:clamp(20px,1.65vw,28px);margin:4px 0 8px}
 .studio-featured small {display:block;font-size:12px;color:var(--muted-ink);letter-spacing:.03em}
 .studio-section .studio-featured p:not(.studio-label) {font-size:clamp(14px,1vw,16px);line-height:1.75}
+.studio-finale {background:#1d201f;color:#fffefa;--studio-orange:#ff723e}
 .studio-finale .studio-contact {padding-block:clamp(56px,5.2vw,86px)}
 .studio-finale .studio-label {color:var(--studio-orange)}
 .studio-finale .studio-button.orange {background:#f4511b;color:white}

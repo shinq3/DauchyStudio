@@ -7,7 +7,7 @@ import { useProducts } from "@/lib/products";
 import ProductFilms from "@/components/ProductFilms";
 import StoryDialogue from "@/components/StoryDialogue";
 import ToolOrbit from "@/components/ToolOrbit";
-import WorkflowExamples from "@/components/WorkflowExamples";
+import BusinessSystems from "@/components/BusinessSystems";
 import TownFlight from "@/components/TownFlight";
 
 const featuredIds = new Set(["aigen-one", "tomoling", "tabeta", "koebiyori", "genba-crew", "aso-viva"]);
@@ -15,29 +15,31 @@ const featuredIds = new Set(["aigen-one", "tomoling", "tabeta", "koebiyori", "ge
 function ToolChoices() {
   const { t } = useTranslation("home");
   return (
-    <section id="ideas" className="studio-wrap studio-section studio-tools" aria-labelledby="tools-title">
-      <div className="studio-ideas">
-        <div>
-          <p className="studio-label">Tool selection</p>
-          <h2 id="tools-title">{t("ideasTitle")}</h2>
-          <p>{t("approach")}</p>
-          <p>{t("criteria")}</p>
+    <section id="ideas" className="studio-tools" aria-labelledby="tools-title">
+      <div className="studio-wrap studio-section">
+        <div className="studio-ideas">
+          <div>
+            <p className="studio-label">Tool selection</p>
+            <h2 id="tools-title">{t("ideasTitle")}</h2>
+            <p>{t("approach")}</p>
+            <p>{t("criteria")}</p>
+          </div>
+          <ToolOrbit />
         </div>
-        <ToolOrbit />
+        <section className="studio-viewpoint" id="workflow-design">
+          <div>
+            <h3>{t("pivot")}</h3>
+            <p>{t("problem")}</p>
+            <p>{t("build")}</p>
+            <strong>{t("closing")}</strong>
+          </div>
+          <div>
+            <h3>{t("handoverTitle")}</h3>
+            <p>{t("handover")}</p>
+            <p>{t("rebuild")}</p>
+          </div>
+        </section>
       </div>
-      <section className="studio-viewpoint" id="workflow-design">
-        <div>
-          <h3>{t("pivot")}</h3>
-          <p>{t("problem")}</p>
-          <p>{t("build")}</p>
-          <strong>{t("closing")}</strong>
-        </div>
-        <div>
-          <h3>{t("handoverTitle")}</h3>
-          <p>{t("handover")}</p>
-          <p>{t("rebuild")}</p>
-        </div>
-      </section>
     </section>
   );
 }
@@ -72,7 +74,7 @@ export default function Home() {
   }, [t, locale]);
 
   return (
-    <div className="studio" lang={locale}>
+    <div className="studio studio-home" lang={locale}>
       <section className="studio-hero studio-wrap">
         <div className="studio-copy">
           <h1>{first}<br/>{second}<br/>
@@ -85,13 +87,12 @@ export default function Home() {
           </h1>
           <p><strong>{t("introLead")}</strong><br />{t("intro")}</p>
           <div className="studio-links">
-            <a className="studio-button" href="#workflow">{t("workflowLink")} <ArrowDown size={18}/></a>
+            <a className="studio-button" href="#story">{t("storyLink")} <ArrowDown size={18}/></a>
             <a className="studio-textlink" href="#products">{t("productsLink")} <ArrowDown size={17}/></a>
           </div>
         </div>
         <TownFlight />
       </section>
-      <WorkflowExamples />
       <section id="story" className="studio-wrap studio-section studio-story">
         <StoryDialogue />
         <div className="studio-design-question">
@@ -103,8 +104,9 @@ export default function Home() {
         </div>
       </section>
       <ToolChoices />
+      <BusinessSystems />
       <ProductFilms />
-      <section id="products">
+      <section id="products" className="studio-products">
         <div className="studio-wrap studio-section">
           <p className="studio-label">Products</p>
           <h2>{t("productsTitle")}</h2>

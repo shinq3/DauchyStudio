@@ -1,85 +1,29 @@
 {
-  "workflowLink": "Ví dụ quy trình",
+  "workflowLink": "Hệ thống",
   "movieLink": "Video",
   "movieTitle": "AI trong công việc qua video.",
   "browseFilms": "Xem tất cả video",
   "hideFilms": "Đóng danh sách video",
   "finale": "Bạn từng phải\ngác lại điều gì?",
   "now": "Hiện nay",
-  "examples": [
-    {
-      "topic": "Bản vẽ",
-      "start": "Bản vẽ thay đổi.",
-      "question": "Đơn hàng nào bị ảnh hưởng?",
-      "proposal": "So sánh hai phiên bản bản vẽ và liên kết danh mục linh kiện với lịch sử đặt hàng để tìm các đơn cần xem xét.",
-      "steps": [
-        [
-          "Thiết kế",
-          "Đăng bản vẽ mới"
-        ],
-        [
-          "AI",
-          "Tìm thay đổi và linh kiện liên quan"
-        ],
-        [
-          "Thu mua",
-          "Kiểm tra số lượng và ngày giao"
-        ],
-        [
-          "Phụ trách",
-          "Xem bản vẽ và quyết định điều chỉnh đơn"
-        ]
-      ]
-    },
-    {
-      "topic": "Kinh nghiệm",
-      "start": "Cùng một tiếng ồn.",
-      "question": "Sao lần này phải dừng máy?",
-      "proposal": "Kết nối ghi âm của chuyên gia với lịch sử thiết bị để người kiểm tra lần sau hiểu được cơ sở của quyết định.",
-      "steps": [
-        [
-          "Vận hành",
-          "Ghi lại âm thanh và nhận xét"
-        ],
-        [
-          "AI",
-          "Tìm lần kiểm tra tương tự"
-        ],
-        [
-          "Chuyên gia",
-          "Giải thích lý do dừng máy"
-        ],
-        [
-          "Đội ngũ",
-          "Tham khảo trong lần kiểm tra tiếp theo"
-        ]
-      ]
-    },
-    {
-      "topic": "Chuyển đổi",
-      "start": "Hệ thống cũ.",
-      "question": "Bắt đầu từ đâu?",
-      "proposal": "Xử lý lại dữ liệu cũ trên cả hai hệ thống để tìm các trường hợp ngoại lệ chưa được ghi trong tài liệu.",
-      "steps": [
-        [
-          "Kỹ sư",
-          "Kiểm tra mã nguồn và nhật ký"
-        ],
-        [
-          "AI",
-          "Tìm ngoại lệ và tạo ca kiểm thử"
-        ],
-        [
-          "Vận hành",
-          "Xác minh lý do có khác biệt"
-        ],
-        [
-          "Kỹ sư",
-          "Chuyển dần các quy trình đã xác minh"
-        ]
-      ]
-    }
-  ],
+  "migration": {
+    "title": "Hệ thống đã chạy 10, 20 năm có còn đáp ứng công việc hôm nay?",
+    "past": "Trước đây, việc thay mới một hệ thống đã dùng nhiều năm đòi hỏi ngân sách rất lớn. Giờ đây, AI có thể giúp chúng tôi phân tích mã nguồn để tìm cả những quy tắc xử lý và ngoại lệ chưa từng được ghi trong tài liệu.",
+    "process": "Khi chuyển sang nền tảng mới, chúng tôi cùng bạn xem lại những chức năng còn cần thiết. Ví dụ, thay vì xuất dữ liệu rồi tự tổng hợp báo cáo hằng tháng, bạn có thể lấy báo cáo ngay trong hệ thống. Chúng tôi có thể xây dựng hệ thống mới với những cải tiến như vậy trong thời gian ngắn hơn trước.",
+    "conclusion": "Giữ nguyên dữ liệu và xây dựng lại hệ thống theo cách bạn làm việc hôm nay."
+  },
+  "internalApps": {
+    "title": "Ứng dụng do AI hỗ trợ tạo ra có đang tràn lan trong công ty bạn?",
+    "intro": "Với AI, nhân viên có thể tự tạo ứng dụng đúng với nhu cầu công việc của mình.",
+    "example": "Giả sử phòng kinh doanh và phòng kế toán tự tạo ứng dụng nhưng lại báo cáo doanh thu tháng khác nhau. Một bên tính theo ngày nhận đơn, bên kia tính theo ngày xuất hàng. Ngoài người tạo ứng dụng, ai có thể giải thích sự khác biệt đó?",
+    "users": "Ai có quyền sử dụng từng ứng dụng?",
+    "logic": "Ứng dụng làm gì và dựa vào quy tắc nào để đưa ra quyết định?",
+    "data": "Quyền xem và sửa dữ liệu có phù hợp với vai trò và nhiệm vụ của từng người không?",
+    "owner": "Nếu người tạo ứng dụng nghỉ việc, ai sẽ tiếp quản việc bảo trì và cập nhật?",
+    "conclusion": "Để kinh nghiệm của từng người được lưu giữ và chia sẻ trong công ty.",
+    "solution": "Chúng tôi xây dựng AiGen-One để doanh nghiệp có thể ghi lại và quản lý tập trung quyền sử dụng, cách diễn giải dữ liệu và căn cứ ra quyết định của từng ứng dụng.",
+    "link": "Khám phá AiGen-One"
+  },
   "storyLink": "Góc nhìn",
   "ideaLink": "Chọn công cụ",
   "chat": "Trò chuyện",

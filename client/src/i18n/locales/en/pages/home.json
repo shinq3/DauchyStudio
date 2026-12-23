@@ -1,85 +1,29 @@
 {
-  "workflowLink": "Workflow examples",
+  "workflowLink": "Business systems",
   "movieLink": "Videos",
   "movieTitle": "AI at work, on film.",
   "browseFilms": "Browse all videos",
   "hideFilms": "Close video library",
   "finale": "What did you put\non hold?",
   "now": "Today",
-  "examples": [
-    {
-      "topic": "Design changes",
-      "start": "A drawing changed.",
-      "question": "Which orders are affected?",
-      "proposal": "Compare two drawing revisions and link the parts list to purchase records to find orders that may need to change.",
-      "steps": [
-        [
-          "Design",
-          "Upload the revised drawing"
-        ],
-        [
-          "AI",
-          "Flag changes and affected parts"
-        ],
-        [
-          "Purchasing",
-          "Check quantities and delivery dates"
-        ],
-        [
-          "Buyer",
-          "Review the drawing and decide which orders to change"
-        ]
-      ]
-    },
-    {
-      "topic": "Expertise",
-      "start": "Same sound.",
-      "question": "Why stop this time?",
-      "proposal": "Link voice notes to equipment records so the next person can see how a technician made a decision and why.",
-      "steps": [
-        [
-          "Operator",
-          "Record the noise and observations"
-        ],
-        [
-          "AI",
-          "Find similar inspection records"
-        ],
-        [
-          "Expert",
-          "Explain why the machine was stopped"
-        ],
-        [
-          "Team",
-          "Review that reasoning at the next inspection"
-        ]
-      ]
-    },
-    {
-      "topic": "Migration",
-      "start": "Legacy software.",
-      "question": "Where do we start?",
-      "proposal": "Old systems often handle exceptions that the documentation misses. Run past data through both systems and investigate the differences.",
-      "steps": [
-        [
-          "Developer",
-          "Check source code and processing logs"
-        ],
-        [
-          "AI",
-          "Find exceptions and draft tests"
-        ],
-        [
-          "Team",
-          "Explain differences in results"
-        ],
-        [
-          "Developer",
-          "Switch over one verified process at a time"
-        ]
-      ]
-    }
-  ],
+  "migration": {
+    "title": "Your system has run for 10 or 20 years. Is it still up to the job?",
+    "past": "Replacing a long-running business system used to take a huge budget. Today, AI can help us analyze the source code and uncover rules and exceptions that never made it into the documentation.",
+    "process": "Moving to a modern platform is a chance to rethink which features you need. Take a monthly report your team compiles by hand from exported data. We can build that report directly into the new system and deliver the improved version in less time than before.",
+    "conclusion": "Keep the data you’ve built up. Rebuild the system around how you work today."
+  },
+  "internalApps": {
+    "title": "Are AI-built apps multiplying across your company?",
+    "intro": "With AI, the people doing the work can build apps that fit their jobs exactly.",
+    "example": "What if sales and accounting build their own apps and report different totals for the same month? One counts orders when they come in, the other when they ship. Who besides the people who built the apps can explain the difference?",
+    "users": "Who can use each app?",
+    "logic": "What does it do, and what rules guide its decisions?",
+    "data": "Do permissions to view and change data match each person’s role and responsibilities?",
+    "owner": "If the person who built the app leaves, who takes over maintenance and updates?",
+    "conclusion": "Keep your team’s know-how in the company.",
+    "solution": "We built AiGen-One to give teams one place to document and manage who can use each app, how it interprets data and which rules it uses to make decisions.",
+    "link": "Explore AiGen-One"
+  },
   "storyLink": "Our thinking",
   "ideaLink": "Choosing tools",
   "chat": "Chat",

@@ -27,9 +27,9 @@ export default function Header() {
       <div className="studio-bar">
         <Brand />
         <nav id="studio-nav" data-open={open} onClick={e => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }}>
-          <a href={home + "#workflow"}>{t("home:workflowLink")}</a>
           <a href={home + "#story"}>{t("home:storyLink")}</a>
           <a href={home + "#ideas"}>{t("home:ideaLink")}</a>
+          <a href={home + "#workflow"}>{t("home:workflowLink")}</a>
           <a href={home + "#movies"}>{t("home:movieLink")}</a>
           <Link href={linkTo("/products", locale)}>{t("navigation.products")}</Link>
           <Link href={linkTo("/about", locale)}>{t("navigation.about")}</Link>
