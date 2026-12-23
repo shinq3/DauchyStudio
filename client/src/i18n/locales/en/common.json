@@ -52,6 +52,7 @@
     "externalLink": "External Link"
   },
   "productStatus": {
+    "discontinued": "❌ Discontinued",
     "apple_review": "Submitted to Apple",
     "in_development": "In development",
     "released": "Released",

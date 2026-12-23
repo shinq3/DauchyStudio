@@ -34,8 +34,6 @@ const catalog: Omit<ProductCardProps, "name" | "description">[] = [
     status: "released", platforms: "iOS", href: "https://www.shippo-app.link/",
   },
   { id: "lingalink", image: lingaLink, status: "released", href: "/products/lingalink" },
-  { id: "officebrain", image: officeBrain, status: "released", href: "/products/officebrain" },
-  { id: "enterprise-llm", image: enterpriseLLM, status: "released", href: "/products/enterprise-llm" },
   {
     id: "genba-crew", image: genbaCrew, backdrop: "from-slate-100 to-blue-200",
     status: "released", platforms: "iOS", href: "https://genba-crew.d-auchy.studio/",
@@ -48,8 +46,10 @@ const catalog: Omit<ProductCardProps, "name" | "description">[] = [
     id: "aso-viva", image: asoViva, backdrop: "from-emerald-50 to-teal-200",
     status: "in_development", href: "https://d-auchy.studio/aso-viva",
   },
-  { id: "edumate", image: eduMate, status: "beta", href: "/products/edumate" },
   { id: "bayd-system", image: baydSystem, status: "coming_soon", href: "/products/bayd-system" },
+  { id: "edumate", image: eduMate, status: "discontinued", href: "/products/edumate" },
+  { id: "officebrain", image: officeBrain, status: "discontinued", href: "/products/officebrain" },
+  { id: "enterprise-llm", image: enterpriseLLM, status: "discontinued", href: "/products/enterprise-llm" },
 ];
 
 export function useProducts(): ProductCardProps[] {

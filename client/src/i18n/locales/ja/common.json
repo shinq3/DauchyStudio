@@ -52,6 +52,7 @@
     "externalLink": "外部リンク"
   },
   "productStatus": {
+    "discontinued": "❌ 提供終了",
     "apple_review": "Apple申請中",
     "in_development": "制作中",
     "released": "リリース済み",

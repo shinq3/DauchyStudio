@@ -1,10 +1,7 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { 
   Building,
   Users,
@@ -60,12 +57,12 @@ export default function EnterpriseLLM() {
   const { t } = useTranslation('enterprise-llm');
   
   useEffect(() => {
-    document.title = t('meta.title');
+    document.title = t('common:productStatus.discontinued') + ' | ' + t('meta.title');
     
     // Set meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', t('meta.description'));
+      metaDescription.setAttribute('content', t('common:productStatus.discontinued') + ' | ' + t('meta.description'));
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
@@ -74,7 +71,7 @@ export default function EnterpriseLLM() {
     }
   }, [t]);
 
-  const featuresData = t('features', { returnObjects: true }) as any[];
+  const featuresData = t('features', { returnObjects: true }) as Array<{ title: string; description: string; details: string[] }>;
   const features = featuresData.map((feature, index) => ({
     ...feature,
     icon: [
@@ -131,9 +128,9 @@ export default function EnterpriseLLM() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <Badge className="mb-4 bg-orange-100 text-orange-800 border-orange-200" data-testid="badge-status">
-              {t('hero.badge')}
-            </Badge>
+            <span className="mb-4 inline-flex rounded-full border border-red-200 bg-red-50 px-4 py-1.5 text-base font-bold text-red-900" data-testid="badge-status-discontinued">
+              {t('common:productStatus.discontinued')}
+            </span>
             <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 text-white" data-testid="text-title">
               {t('hero.title')}
             </h1>
@@ -144,18 +141,6 @@ export default function EnterpriseLLM() {
             <p className="text-lg mb-8 text-white/80 max-w-4xl mx-auto">
               {t('hero.description')}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              {/* <Button asChild size="lg" className="bg-primary hover:bg-primary/90" data-testid="button-demo">
-                <Link href="/contact">
-                  デモを予約
-                </Link>
-              </Button> */}
-              <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white/10" data-testid="button-more-info">
-                <Link href="/contact">
-                  {t('hero.buttons.contact')}
-                </Link>
-              </Button>
-            </div>
           </motion.div>
         </div>
       </section>
@@ -323,37 +308,6 @@ export default function EnterpriseLLM() {
         </div>
       </section>
       */}
-
-      {/* CTA Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-primary/5 to-orange-600/5">
-        <div className="container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-              {t('cta.title')}
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              {t('cta.description')}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90" data-testid="button-contact">
-                <Link href="/contact">
-                  {t('cta.buttons.contact')}
-                </Link>
-              </Button>
-              {/* <Button asChild variant="outline" size="lg" data-testid="button-demo-schedule">
-                <Link href="/contact">
-                  デモンストレーション予約
-                </Link>
-              </Button> */}
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </main>
   );
 }

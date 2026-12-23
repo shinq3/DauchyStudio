@@ -1,10 +1,8 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { 
   Building,
   Users,
@@ -54,12 +52,12 @@ export default function OfficeBrain() {
   const { t } = useTranslation('officebrain');
   
   useEffect(() => {
-    document.title = t('meta.title');
+    document.title = t('common:productStatus.discontinued') + ' | ' + t('meta.title');
     
     // Set meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', t('meta.description'));
+      metaDescription.setAttribute('content', t('common:productStatus.discontinued') + ' | ' + t('meta.description'));
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
@@ -145,6 +143,9 @@ export default function OfficeBrain() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
+            <span className="mb-4 inline-flex rounded-full border border-red-200 bg-red-50 px-4 py-1.5 text-base font-bold text-red-900" data-testid="badge-status-discontinued">
+              {t('common:productStatus.discontinued')}
+            </span>
             <h1 className="text-4xl lg:text-5xl font-bold mb-6 text-white">
               {t('hero.title')}
             </h1>
@@ -175,14 +176,6 @@ export default function OfficeBrain() {
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed" data-testid="text-description">
               {t('hero.description')}
             </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" data-testid="button-contact">
-              <Link href="/contact">{t('hero.buttons.contact')}</Link>
-            </Button>
-            {/* <Button asChild size="lg" variant="outline" data-testid="button-demo">
-              <Link href="/contact">デモを見る</Link>
-            </Button> */}
           </div>
         </motion.div>
 
@@ -318,29 +311,6 @@ export default function OfficeBrain() {
               </motion.div>
             ))}
           </div>
-        </motion.div>
-
-        {/* CTA Section */}
-        <motion.div className="text-center" variants={itemVariants}>
-          <Card className="bg-gradient-to-r from-orange-500 to-orange-600 text-white">
-            <CardContent className="p-12">
-              <Brain className="w-16 h-16 mx-auto mb-6" />
-              <h2 className="text-3xl font-bold mb-6" data-testid="text-cta-title">
-                {t('cta.title')}
-              </h2>
-              <p className="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
-                {t('cta.description')}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild size="lg" variant="secondary" data-testid="button-contact-officebrain">
-                  <Link href="/contact">{t('cta.buttons.contact')}</Link>
-                </Button>
-                {/* <Button asChild size="lg" variant="outline" data-testid="button-trial-cta">
-                  <Link href="/contact">無料トライアル</Link>
-                </Button> */}
-              </div>
-            </CardContent>
-          </Card>
         </motion.div>
       </motion.div>
     </div>

@@ -52,6 +52,7 @@
     "externalLink": "Liên Kết Ngoài"
   },
   "productStatus": {
+    "discontinued": "❌ Đã ngừng cung cấp",
     "apple_review": "Đã gửi Apple xét duyệt",
     "in_development": "Đang phát triển",
     "released": "Đã Phát Hành",

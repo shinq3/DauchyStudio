@@ -3,7 +3,6 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { 
   UserPlus,
   Users,
@@ -39,12 +38,12 @@ export default function Edumate() {
   const { t } = useTranslation('edumate');
   
   useEffect(() => {
-    document.title = t('meta.title');
+    document.title = t('common:productStatus.discontinued') + ' | ' + t('meta.title');
     
     // Set meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', t('meta.description'));
+      metaDescription.setAttribute('content', t('common:productStatus.discontinued') + ' | ' + t('meta.description'));
     }
   }, [t]);
   
@@ -151,6 +150,9 @@ export default function Edumate() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
+            <span className="mb-4 inline-flex rounded-full border border-red-200 bg-red-50 px-4 py-1.5 text-base font-bold text-red-900" data-testid="badge-status-discontinued">
+              {t('common:productStatus.discontinued')}
+            </span>
             <h1 className="text-4xl lg:text-5xl font-bold mb-6 text-white">
               EduMate
             </h1>
@@ -422,39 +424,6 @@ export default function Edumate() {
               </Card>
             ))}
           </div>
-        </motion.div>
-
-        {/* CTA Section */}
-        <motion.div className="text-center" variants={itemVariants}>
-          <Card className="bg-gradient-to-r from-orange-500 to-orange-600 text-white">
-            <CardContent className="p-12">
-              <Users className="w-16 h-16 mx-auto mb-6" />
-              <h2 className="text-3xl font-bold mb-6" data-testid="text-cta-title">
-                {t('cta.title')}
-              </h2>
-              <p className="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
-                {t('cta.description')}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                {/* <Button 
-                  size="lg" 
-                  variant="outline" 
-                  className="bg-white text-orange-600 border-white hover:bg-orange-50"
-                  data-testid="button-cta-free-trial"
-                >
-                  無料で使ってみる
-                </Button>
-                <Button 
-                  size="lg" 
-                  variant="outline" 
-                  className="border-white text-white hover:bg-white hover:text-orange-600"
-                  data-testid="button-cta-demo"
-                >
-                  デモを見る
-                </Button> */}
-              </div>
-            </CardContent>
-          </Card>
         </motion.div>
       </motion.div>
     </div>
